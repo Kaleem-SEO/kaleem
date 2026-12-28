@@ -122,6 +122,7 @@ details p{color:var(--muted);margin:0 0 14px}
 .kv span{display:block;font-size:.74rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:12px 20px;margin:6px 8px 0 0}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.wa{background:#128c4a;color:#fff}
 .prose{max-width:46rem}
 .prose p{color:var(--muted);font-size:1.02rem}
 .prose h2{font-size:2rem;margin:26px 0 8px}
@@ -269,7 +270,7 @@ function pageHome(){
  '<div class="panel"><h3 class="display">Tattoo cost in the USA</h3><p class="small">Small design $80–$200 se full sleeve $1,500–$4,000+ tak — poori table alag page par.</p><a class="btn" href="#/cost">Open cost page</a></div>'+
  '</div></section>'+
  '<section class="block"><div class="plan"><h2 class="display">Like a design? Order it</h2>'+
- '<p>Design pasand aa jaye to order form bharo — naam, contact, size aur placement ke saath order seedha email par chala jayega.</p>'+
+ '<p>Design pasand aa jaye to order form bharo — naam, contact, size aur placement ke saath order seedha WhatsApp <b>+92-3410011343</b> par chala jayega.</p>'+
  '<p style="margin:16px 0 0"><a class="btn" href="#/order">Open order form</a></p></div></section>';
  document.getElementById('searchForm').addEventListener('submit',function(e){e.preventDefault();location.hash='#/designs?q='+encodeURIComponent(document.getElementById('searchInput').value.trim())});
 }
@@ -411,13 +412,14 @@ function pagePlan(){
 function pageOrder(selectedSlug){
  document.title='Order a Tattoo Design — InkAtlas';
  var ORDER_EMAIL='muhammadkaleem22431@gmail.com';
+ var WHATSAPP_NUMBER='923410011343';
  var chosen=DESIGNS.filter(function(d){return d.slug===selectedSlug})[0]||null;
  var designOptions='<option value="custom">Custom design — my own idea</option>'+DESIGNS.map(function(d){
   return '<option value="'+d.slug+'"'+(chosen&&chosen.slug===d.slug?' selected':'')+'>'+esc(d.n)+' ('+d.s+') — '+d.price+'</option>';
  }).join('');
  app.innerHTML=crumb([['Home','#/'],['Designs','#/designs'],['Order']])+
  '<div class="pagehead"><p class="eyebrow">Order form</p><h1 class="display">Order your tattoo design</h1>'+
- '<p class="lead">Design choose karo, apni details bharo, phir “Send order by email” dabao — order ki saari details email mein tayyar milengi, bas send karna hoga.</p></div>'+
+ '<p class="lead">Design choose karo, apni details bharo, phir “Send order on WhatsApp” dabao — order ki saari details WhatsApp <b>+92-3410011343</b> par tayyar milengi, bas send karna hoga.</p></div>'+
  '<div class="order-grid"><form class="order-form" id="orderForm" novalidate>'+
  '<div class="field-row">'+
  '<div class="field"><label for="oName">Your name *</label><input id="oName" name="name" type="text" autocomplete="name" placeholder="e.g. Sarah Smith" required></div>'+
@@ -434,13 +436,14 @@ function pageOrder(selectedSlug){
  '</div>'+
  '<div class="field"><label for="oDate">Preferred date <span class="hint">(optional)</span></label><input id="oDate" name="date" type="date"></div>'+
  '<div class="field"><label for="oNotes">Your idea / notes <span class="hint">(optional)</span></label><textarea id="oNotes" name="notes" placeholder="Any changes to the design, a name or date to add, reference ideas…"></textarea></div>'+
- '<div class="order-actions"><button class="btn" type="submit">Send order by email</button>'+
+ '<div class="order-actions"><button class="btn wa" type="button" id="waOrder">Send order on WhatsApp</button>'+
+ '<button class="btn ghost" type="submit">Send order by email</button>'+
  '<button class="btn ghost" type="button" id="copyOrder">Copy order details</button></div>'+
  '<p class="order-status" id="orderStatus" aria-live="polite"></p>'+
- '<p class="small">Is page par koi payment nahi hoti. Order email se jayega, phir reply mein final price aur time confirm hoga.</p>'+
+ '<p class="small">Is page par koi payment nahi hoti. Order WhatsApp <b>+92-3410011343</b> par jayega (ya email se), phir reply mein final price aur time confirm hoga.</p>'+
  '</form>'+
  '<aside class="panel summary"><h3 class="display" style="margin-top:0">Your order</h3><div id="orderSummary"></div>'+
- '<ol class="steps"><li>Form bharo aur design choose karo</li><li>“Send order by email” se order bhejo</li><li>Reply mein final price aur time confirm hoga</li></ol></aside></div>';
+ '<ol class="steps"><li>Form bharo aur design choose karo</li><li>“Send order on WhatsApp” se order +92-3410011343 par bhejo</li><li>WhatsApp reply mein final price aur time confirm hoga</li></ol></aside></div>';
 
  function el(id){return document.getElementById(id)}
  function currentDesign(){return DESIGNS.filter(function(d){return d.slug===el('oDesign').value})[0]||null}
@@ -459,8 +462,8 @@ function pageOrder(selectedSlug){
    '<div><dt>Size</dt><dd>'+esc(el('oSize').value)+'</dd></div>'+
    '<div><dt>Placement</dt><dd>'+esc(el('oPlacement').value||'—')+'</dd></div>'+
    '<div><dt>Colour</dt><dd>'+esc(el('oColor').value)+'</dd></div>'+
-   '<div><dt>Price idea</dt><dd>'+(d?d.price:'Quoted by email')+'</dd></div>'+
-   '</dl><p class="small">Final price design, size aur detail dekh kar email reply mein confirm hogi.</p>';
+   '<div><dt>Price idea</dt><dd>'+(d?d.price:'Quoted on WhatsApp')+'</dd></div>'+
+   '</dl><p class="small">Final price design, size aur detail dekh kar WhatsApp reply mein confirm hogi.</p>';
  }
  function orderText(){
   var d=currentDesign();
@@ -496,6 +499,12 @@ function pageOrder(selectedSlug){
   mail.href='mailto:'+ORDER_EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(orderText());
   document.body.appendChild(mail);mail.click();document.body.removeChild(mail);
  });
+ el('waOrder').addEventListener('click',function(){
+  if(!validate())return;
+  el('orderStatus').textContent='WhatsApp is opening with your order ready for +92-3410011343 — just press send there.';
+  el('orderStatus').className='order-status';
+  window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(orderText()),'_blank','noopener');
+ });
  el('copyOrder').addEventListener('click',function(){
   if(!validate())return;
   var text=orderText(),status=el('orderStatus');
@@ -505,7 +514,7 @@ function pageOrder(selectedSlug){
   function fallback(){
    var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
    document.body.appendChild(ta);ta.select();
-   try{document.execCommand('copy');done()}catch(err){status.textContent='Copy did not work here — use “Send order by email” instead.';status.className='order-status err'}
+   try{document.execCommand('copy');done()}catch(err){status.textContent='Copy did not work here — use “Send order on WhatsApp” instead.';status.className='order-status err'}
    document.body.removeChild(ta);
   }
  });
