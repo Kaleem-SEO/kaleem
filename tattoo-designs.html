@@ -134,12 +134,38 @@ footer{padding:36px 0 44px;color:var(--muted);font-size:.9rem}
 footer .wrap{border-top:1px solid var(--line);padding-top:20px}
 .footlinks{display:flex;gap:6px 16px;flex-wrap:wrap;margin-bottom:14px}
 .footlinks a{font-weight:700;text-decoration:none}
+.navlinks a.order-link{background:var(--accent);color:#fff}
+.order-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:start;margin-top:20px}
+@media(max-width:900px){.order-grid{grid-template-columns:1fr}}
+.order-form{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}
+.field .hint{font-weight:400;color:var(--muted);font-size:.83rem}
+.field input,.field select,.field textarea{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:10px 13px;font:inherit;background:var(--bg);color:var(--ink)}
+.field textarea{min-height:104px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.field-row{grid-template-columns:1fr}}
+.order-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.order-actions .btn{border:0;cursor:pointer;font:inherit;margin:0}
+.order-status{margin:14px 0 0;font-weight:600;min-height:1.4em}
+.order-status.err{color:var(--accent)}
+.summary{position:sticky;top:76px}
+@media(max-width:900px){.summary{position:static}}
+.summary img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#f6f1e7}
+.summary h3{margin:14px 0 4px}
+.summary dl{margin:12px 0 0}
+.summary dl div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.summary dt{color:var(--muted)}
+.summary dd{margin:0;font-weight:700;text-align:right}
+.steps{margin:16px 0 0;padding-left:20px;color:var(--muted);font-size:.93rem}
+.steps li{margin:6px 0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.meter i{transition:none}}
 </style>
 </head>
 <body>
 <div class="strip"><div class="wrap">
-  <span><b>DEMO</b>&nbsp; Malik, ab ek page nahi — har section ki alag page hai. Menu se har page kholo.</span>
+  <span><b>DEMO</b>&nbsp; Malik, order form bhi ban gaya hai — menu mein laal “Order” button dabao, ya kisi design page se “Order this design”.</span>
   <span>Live site par yehi pages alag URLs par honge</span>
 </div></div>
 <nav><div class="wrap">
@@ -155,6 +181,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:20px}
     <a href="#/cost" data-route="cost">Cost</a>
     <a href="#/faq" data-route="faq">FAQ</a>
     <a href="#/plan" data-route="plan">Site Plan</a>
+    <a href="#/order" data-route="order" class="order-link">Order</a>
   </div>
 </div></nav>
 <main class="wrap"><div id="app" class="page"></div></main>
@@ -162,7 +189,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:20px}
   <div class="footlinks">
     <a href="#/">Home</a><a href="#/designs">All Designs</a><a href="#/fine-line">Fine Line</a>
     <a href="#/traditional">Traditional</a><a href="#/nature">Nature</a><a href="#/guides">Guides</a>
-    <a href="#/placement">Placement &amp; Pain</a><a href="#/cost">Cost Guide</a><a href="#/faq">FAQ</a><a href="#/plan">Site Plan</a>
+    <a href="#/placement">Placement &amp; Pain</a><a href="#/cost">Cost Guide</a><a href="#/faq">FAQ</a><a href="#/plan">Site Plan</a><a href="#/order">Order a Design</a>
   </div>
   <span><b>INKATLAS</b> — demo preview. Designs shown are illustrative artwork. Always choose a licensed artist and check healed work before booking.</span>
 </div></footer>
@@ -240,7 +267,10 @@ function pageHome(){
  '<section class="block"><div class="two">'+
  '<div class="panel"><h3 class="display">Placement &amp; pain</h3><p class="small">Body part ke hisaab se pain level — forearm sab se asaan, ribs sab se mushkil.</p><a class="btn" href="#/placement">Open placement page</a></div>'+
  '<div class="panel"><h3 class="display">Tattoo cost in the USA</h3><p class="small">Small design $80–$200 se full sleeve $1,500–$4,000+ tak — poori table alag page par.</p><a class="btn" href="#/cost">Open cost page</a></div>'+
- '</div></section>';
+ '</div></section>'+
+ '<section class="block"><div class="plan"><h2 class="display">Like a design? Order it</h2>'+
+ '<p>Design pasand aa jaye to order form bharo — naam, contact, size aur placement ke saath order seedha email par chala jayega.</p>'+
+ '<p style="margin:16px 0 0"><a class="btn" href="#/order">Open order form</a></p></div></section>';
  document.getElementById('searchForm').addEventListener('submit',function(e){e.preventDefault();location.hash='#/designs?q='+encodeURIComponent(document.getElementById('searchInput').value.trim())});
 }
 
@@ -288,7 +318,7 @@ function pageDesign(slug){
  '<div><span class="tag">'+d.s+'</span><h1 class="display" style="font-size:clamp(2.6rem,6vw,4rem)">'+esc(d.n)+' tattoo</h1>'+
  '<p class="lead" style="margin-top:12px">'+d.m+'</p>'+
  '<div class="kv"><div><span>Best placement</span><b>'+d.p+'</b></div><div><span>Ideal size</span><b>'+d.z+'</b></div><div><span>Pain level</span><b>'+d.pain+'</b></div><div><span>US price idea</span><b>'+d.price+'</b></div></div>'+
- '<a class="btn" href="#/'+key+'">More '+d.s+' designs</a><a class="btn ghost" href="#/cost">Cost guide</a><a class="btn ghost" href="#/placement">Pain guide</a>'+
+ '<a class="btn" href="#/order?design='+d.slug+'">Order this design</a><a class="btn ghost" href="#/'+key+'">More '+d.s+' designs</a><a class="btn ghost" href="#/cost">Cost guide</a><a class="btn ghost" href="#/placement">Pain guide</a>'+
  '<p class="small" style="margin-top:16px">Live site par ye page is URL par hogi: /'+key+'/'+d.slug+'-tattoo/ — Google mein “'+d.n.toLowerCase()+' tattoo meaning” search par rank karne ke liye.</p>'+
  '</div></div>'+
  '<section class="block"><div class="sec-head"><div><h2 class="display">More '+d.s+' designs</h2></div><a class="more" href="#/'+key+'">Open '+d.s+' page →</a></div>'+grid(related)+'</section>';
@@ -378,6 +408,110 @@ function pagePlan(){
  '</div></div>';
 }
 
+function pageOrder(selectedSlug){
+ document.title='Order a Tattoo Design — InkAtlas';
+ var ORDER_EMAIL='muhammadkaleem22431@gmail.com';
+ var chosen=DESIGNS.filter(function(d){return d.slug===selectedSlug})[0]||null;
+ var designOptions='<option value="custom">Custom design — my own idea</option>'+DESIGNS.map(function(d){
+  return '<option value="'+d.slug+'"'+(chosen&&chosen.slug===d.slug?' selected':'')+'>'+esc(d.n)+' ('+d.s+') — '+d.price+'</option>';
+ }).join('');
+ app.innerHTML=crumb([['Home','#/'],['Designs','#/designs'],['Order']])+
+ '<div class="pagehead"><p class="eyebrow">Order form</p><h1 class="display">Order your tattoo design</h1>'+
+ '<p class="lead">Design choose karo, apni details bharo, phir “Send order by email” dabao — order ki saari details email mein tayyar milengi, bas send karna hoga.</p></div>'+
+ '<div class="order-grid"><form class="order-form" id="orderForm" novalidate>'+
+ '<div class="field-row">'+
+ '<div class="field"><label for="oName">Your name *</label><input id="oName" name="name" type="text" autocomplete="name" placeholder="e.g. Sarah Smith" required></div>'+
+ '<div class="field"><label for="oContact">Email or WhatsApp number *</label><input id="oContact" name="contact" type="text" autocomplete="email" placeholder="So we can reply to you" required></div>'+
+ '</div>'+
+ '<div class="field"><label for="oDesign">Choose a design</label><select id="oDesign" name="design">'+designOptions+'</select></div>'+
+ '<div class="field-row">'+
+ '<div class="field"><label for="oStyle">Style</label><select id="oStyle" name="style"><option>Fine Line</option><option>Traditional</option><option>Nature</option><option>Not sure — suggest one</option></select></div>'+
+ '<div class="field"><label for="oSize">Size</label><select id="oSize" name="size"><option>Small (1–3 inch)</option><option selected>Medium (3–6 inch)</option><option>Large (6+ inch)</option><option>Half sleeve</option><option>Full sleeve</option><option>Not sure</option></select></div>'+
+ '</div>'+
+ '<div class="field-row">'+
+ '<div class="field"><label for="oPlacement">Placement <span class="hint">(body part)</span></label><input id="oPlacement" name="placement" type="text" placeholder="e.g. forearm, wrist, ankle"></div>'+
+ '<div class="field"><label for="oColor">Colour</label><select id="oColor" name="color"><option>Black &amp; grey</option><option>Full colour</option><option>Fine line black only</option><option>Not sure — suggest one</option></select></div>'+
+ '</div>'+
+ '<div class="field"><label for="oDate">Preferred date <span class="hint">(optional)</span></label><input id="oDate" name="date" type="date"></div>'+
+ '<div class="field"><label for="oNotes">Your idea / notes <span class="hint">(optional)</span></label><textarea id="oNotes" name="notes" placeholder="Any changes to the design, a name or date to add, reference ideas…"></textarea></div>'+
+ '<div class="order-actions"><button class="btn" type="submit">Send order by email</button>'+
+ '<button class="btn ghost" type="button" id="copyOrder">Copy order details</button></div>'+
+ '<p class="order-status" id="orderStatus" aria-live="polite"></p>'+
+ '<p class="small">Is page par koi payment nahi hoti. Order email se jayega, phir reply mein final price aur time confirm hoga.</p>'+
+ '</form>'+
+ '<aside class="panel summary"><h3 class="display" style="margin-top:0">Your order</h3><div id="orderSummary"></div>'+
+ '<ol class="steps"><li>Form bharo aur design choose karo</li><li>“Send order by email” se order bhejo</li><li>Reply mein final price aur time confirm hoga</li></ol></aside></div>';
+
+ function el(id){return document.getElementById(id)}
+ function currentDesign(){return DESIGNS.filter(function(d){return d.slug===el('oDesign').value})[0]||null}
+ function syncFromDesign(){
+  var d=currentDesign();
+  if(d){el('oStyle').value=d.s;el('oPlacement').value=d.p.split(',')[0].trim()}
+  renderSummary();
+ }
+ function renderSummary(){
+  var d=currentDesign();
+  el('orderSummary').innerHTML=
+   (d?'<img src="'+d.img+'" alt="'+esc(d.n)+' tattoo design">':'')+
+   '<h3 class="display" style="font-size:1.6rem">'+(d?esc(d.n)+' tattoo':'Custom design')+'</h3>'+
+   '<dl>'+
+   '<div><dt>Style</dt><dd>'+esc(el('oStyle').value)+'</dd></div>'+
+   '<div><dt>Size</dt><dd>'+esc(el('oSize').value)+'</dd></div>'+
+   '<div><dt>Placement</dt><dd>'+esc(el('oPlacement').value||'—')+'</dd></div>'+
+   '<div><dt>Colour</dt><dd>'+esc(el('oColor').value)+'</dd></div>'+
+   '<div><dt>Price idea</dt><dd>'+(d?d.price:'Quoted by email')+'</dd></div>'+
+   '</dl><p class="small">Final price design, size aur detail dekh kar email reply mein confirm hogi.</p>';
+ }
+ function orderText(){
+  var d=currentDesign();
+  var lines=['New tattoo design order — InkAtlas','',
+   'Name: '+el('oName').value.trim(),
+   'Contact: '+el('oContact').value.trim(),
+   'Design: '+(d?d.n+' ('+d.s+')':'Custom design — my own idea'),
+   'Style: '+el('oStyle').value,
+   'Size: '+el('oSize').value,
+   'Placement: '+(el('oPlacement').value.trim()||'Not specified'),
+   'Colour: '+el('oColor').value];
+  if(el('oDate').value)lines.push('Preferred date: '+el('oDate').value);
+  if(d)lines.push('Price idea shown on site: '+d.price);
+  if(el('oNotes').value.trim())lines.push('','Notes: '+el('oNotes').value.trim());
+  return lines.join('\n');
+ }
+ function validate(){
+  var status=el('orderStatus');
+  if(!el('oName').value.trim()){status.textContent='Please write your name first.';status.className='order-status err';el('oName').focus();return false}
+  if(!el('oContact').value.trim()){status.textContent='Please add your email or WhatsApp number so we can reply.';status.className='order-status err';el('oContact').focus();return false}
+  status.textContent='';status.className='order-status';return true;
+ }
+ el('oDesign').addEventListener('change',syncFromDesign);
+ ['oStyle','oSize','oColor'].forEach(function(id){el(id).addEventListener('change',renderSummary)});
+ el('oPlacement').addEventListener('input',renderSummary);
+ el('orderForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!validate())return;
+  var d=currentDesign();
+  var subject='Tattoo order: '+(d?d.n:'Custom design');
+  el('orderStatus').textContent='Your email app is opening with the order ready — just press send there.';
+  var mail=document.createElement('a');
+  mail.href='mailto:'+ORDER_EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(orderText());
+  document.body.appendChild(mail);mail.click();document.body.removeChild(mail);
+ });
+ el('copyOrder').addEventListener('click',function(){
+  if(!validate())return;
+  var text=orderText(),status=el('orderStatus');
+  function done(){status.textContent='Order details copied — paste them into any email or message to send your order.';status.className='order-status'}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}
+  else fallback();
+  function fallback(){
+   var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+   document.body.appendChild(ta);ta.select();
+   try{document.execCommand('copy');done()}catch(err){status.textContent='Copy did not work here — use “Send order by email” instead.';status.className='order-status err'}
+   document.body.removeChild(ta);
+  }
+ });
+ if(chosen)syncFromDesign();else renderSummary();
+}
+
 function pageNotFound(){
  document.title='Page not found — InkAtlas';
  app.innerHTML='<div class="pagehead"><h1 class="display">Page not found</h1><p class="lead">Ye page nahi mila. Home ya designs page se shuru karo.</p><a class="btn" href="#/">Home page</a><a class="btn ghost" href="#/designs">All designs</a></div>';
@@ -385,8 +519,9 @@ function pageNotFound(){
 
 function router(){
  var raw=(location.hash||'#/').slice(1); // /designs?q=rose
- var parts=raw.split('?'),path=parts[0],query='';
- if(parts[1]){var m=parts[1].match(/(?:^|&)q=([^&]*)/);if(m)query=decodeURIComponent(m[1].replace(/\+/g,' '))}
+ var parts=raw.split('?'),path=parts[0],query='',designParam='';
+ if(parts[1]){var m=parts[1].match(/(?:^|&)q=([^&]*)/);if(m)query=decodeURIComponent(m[1].replace(/\+/g,' '));
+  var dm=parts[1].match(/(?:^|&)design=([^&]*)/);if(dm)designParam=decodeURIComponent(dm[1])}
  var seg=path.split('/').filter(Boolean);
  var active='home';
  if(seg.length===0){pageHome();active='home'}
@@ -399,6 +534,7 @@ function router(){
  else if(seg[0]==='cost'){pageCost();active='cost'}
  else if(seg[0]==='faq'){pageFaq();active='faq'}
  else if(seg[0]==='plan'){pagePlan();active='plan'}
+ else if(seg[0]==='order'){pageOrder(designParam);active='order'}
  else{pageNotFound();active=''}
  Array.prototype.forEach.call(document.querySelectorAll('#navlinks a'),function(a){a.classList.toggle('active',a.dataset.route===active)});
  window.scrollTo(0,0);
