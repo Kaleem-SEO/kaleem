@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
-<title>Muhammad Kaleem — SEO Expert | SEO Services, Link Building &amp; Guest Posting</title>
-<meta name="description" content="Muhammad Kaleem, SEO Expert and Social Media Expert from Lahore, Pakistan. On-page SEO, off-page SEO, technical SEO, link building, guest posting, keyword research, local SEO and social media services. Order on WhatsApp +92-3410011343.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b1f3a' stroke='%23d4a017' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-size='20' font-weight='900' fill='%23f0c75e'%3EMK%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Muhammad Kaleem SEO Expert">
+<meta name="application-name" content="Muhammad Kaleem SEO Expert">
+<title>Muhammad Kaleem SEO Expert | SEO Services, Link Building &amp; Guest Posting</title>
+<meta name="description" content="Muhammad Kaleem SEO Expert, and Social Media Expert from Lahore, Pakistan. On-page SEO, off-page SEO, technical SEO, link building, guest posting, keyword research, local SEO and social media services. Order on WhatsApp +92-3410011343.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,7 +18,7 @@
   --ink:#0b1f3a; --muted:#4c5d75; --line:#d8e1ee;
   --navy:#0b1f3a; --navy2:#10294d;
   --accent:#0e9f6e; --accent-ink:#067a52; --accent-soft:#e2f5ec;
-  --gold:#e8a33d; --wa:#128c4a;
+  --gold:#c9920e; --gold-ink:#9a6b00; --gold-bright:#f0c75e; --wa:#128c4a;
   --shadow:0 18px 40px rgba(11,31,58,.12);
   --radius:16px;
 }
@@ -26,7 +28,7 @@
     --ink:#eef4fc; --muted:#a9bcd4; --line:#223c60;
     --navy:#0a1c34; --navy2:#0e2547;
     --accent:#2fce8f; --accent-ink:#2fce8f; --accent-soft:#0f3527;
-    --gold:#f0b45c; --shadow:0 18px 40px rgba(0,0,0,.45);
+    --gold:#f0b45c; --gold-ink:#f0c75e; --gold-bright:#f6d47c; --shadow:0 18px 40px rgba(0,0,0,.45);
   }
 }
 *{box-sizing:border-box}
@@ -49,11 +51,13 @@ h1,h2,h3,h4{font-family:"Archivo",sans-serif;line-height:1.12;margin:0;letter-sp
 nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:11px;text-decoration:none}
-.logo-mark{width:42px;height:42px;border-radius:11px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:"Archivo",sans-serif;font-weight:900;font-size:1rem;flex:none;border:1px solid var(--line)}
-.logo-mark span{color:var(--accent)}
+.logo-mark{width:58px;height:58px;flex:none;display:block;filter:drop-shadow(0 6px 14px rgba(201,146,14,.35))}
+.logo-mark svg{width:100%;height:100%;display:block}
+.logo-text b .gold{color:var(--gold-ink)}
+.vip{display:inline-block;vertical-align:2px;margin-left:7px;background:linear-gradient(135deg,#8a5a00,#d4a017 45%,#f6d47c 55%,#b7791f);color:#1a1200;font-family:"Archivo",sans-serif;font-size:.62rem;font-weight:900;letter-spacing:.14em;padding:2px 8px;border-radius:99px;border:1px solid #8a5a00}
 .logo-text{line-height:1.15}
 .logo-text b{font-family:"Archivo",sans-serif;font-size:1.02rem;display:block}
-.logo-text small{color:var(--muted);font-size:.74rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.logo-text small{color:var(--gold-ink);font-size:.74rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .navlinks{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 .navlinks a{text-decoration:none;font-weight:600;font-size:.92rem;padding:9px 12px;border-radius:99px}
 .navlinks a:hover{background:var(--surface2)}
@@ -63,7 +67,8 @@ nav .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bott
 @media(max-width:720px){
   .navlinks{margin-left:0;justify-content:flex-start}
   .navlinks a{padding:8px 10px;font-size:.86rem}
-  .logo-text small{display:none}
+  .logo-text b{font-size:.95rem}
+  .logo-mark{width:50px;height:50px}
 }
 
 .page{padding:34px 0 8px;min-height:62vh}
@@ -261,14 +266,14 @@ footer h4{color:var(--ink);font-size:.95rem;margin-bottom:10px}
 <body>
 
 <div class="strip"><div class="wrap">
-  <span><span class="dot">●</span>&nbsp; Available for new SEO projects — Lahore, Pakistan · working worldwide, remote</span>
+  <span><span class="dot">●</span>&nbsp; <b style="color:#f0c75e">Muhammad Kaleem SEO Expert</b> — Available for new SEO projects — Lahore, Pakistan · working worldwide, remote</span>
   <span>WhatsApp: <a href="https://wa.me/923410011343" target="_blank" rel="noopener">+92-3410011343</a> &nbsp;·&nbsp; <a href="mailto:muhammadkaleem22431@gmail.com">muhammadkaleem22431@gmail.com</a></span>
 </div></div>
 
 <nav><div class="wrap">
   <a class="logo" href="#/" aria-label="Muhammad Kaleem SEO Expert — home">
-    <span class="logo-mark">MK<span>.</span></span>
-    <span class="logo-text"><b>Muhammad Kaleem</b><small>SEO Expert · Social Media Expert</small></span>
+    <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 64 64" role="img" aria-label="MK gold VIP logo"><defs><linearGradient id="goldVip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a00"/><stop offset=".45" stop-color="#d4a017"/><stop offset=".58" stop-color="#f6d47c"/><stop offset="1" stop-color="#b7791f"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="#0b1f3a" stroke="url(#goldVip)" stroke-width="2.6"/><circle cx="32" cy="32" r="25.5" fill="none" stroke="url(#goldVip)" stroke-width="1" stroke-dasharray="2.5 3" opacity=".85"/><path d="M22 17l3.2 3.4L32 13l6.8 7.4L42 17l-1.8 8H23.8Z" fill="url(#goldVip)"/><text x="32" y="43" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="19" font-weight="900" letter-spacing="1" fill="url(#goldVip)">MK</text><path d="M32 47l2.4 3L32 53l-2.4-3Z" fill="url(#goldVip)"/><path d="M18 50h9M37 50h9" stroke="#d4a017" stroke-width="1.2" stroke-linecap="round"/></svg></span>
+    <span class="logo-text"><b>Muhammad Kaleem <span class="gold">SEO Expert</span><span class="vip">★ VIP</span></b><small>Social Media Expert · Lahore, Pakistan</small></span>
   </a>
   <div class="navlinks" id="navlinks">
     <a href="#/" data-route="home">Home</a>
@@ -286,7 +291,7 @@ footer h4{color:var(--ink);font-size:.95rem;margin-bottom:10px}
 <footer><div class="wrap">
   <div class="foot-grid">
     <div>
-      <h4>Muhammad Kaleem — SEO Expert</h4>
+      <a class="logo" href="#/" aria-label="Muhammad Kaleem SEO Expert — home" style="margin-bottom:12px"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 64 64" role="img" aria-label="MK gold VIP logo"><defs><linearGradient id="goldVip2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a00"/><stop offset=".45" stop-color="#d4a017"/><stop offset=".58" stop-color="#f6d47c"/><stop offset="1" stop-color="#b7791f"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="#0b1f3a" stroke="url(#goldVip2)" stroke-width="2.6"/><circle cx="32" cy="32" r="25.5" fill="none" stroke="url(#goldVip2)" stroke-width="1" stroke-dasharray="2.5 3" opacity=".85"/><path d="M22 17l3.2 3.4L32 13l6.8 7.4L42 17l-1.8 8H23.8Z" fill="url(#goldVip2)"/><text x="32" y="43" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="19" font-weight="900" letter-spacing="1" fill="url(#goldVip2)">MK</text><path d="M32 47l2.4 3L32 53l-2.4-3Z" fill="url(#goldVip2)"/><path d="M18 50h9M37 50h9" stroke="#d4a017" stroke-width="1.2" stroke-linecap="round"/></svg></span><span class="logo-text"><b>Muhammad Kaleem <span class="gold">SEO Expert</span><span class="vip">★ VIP</span></b><small>Social Media Expert · Lahore, Pakistan</small></span></a>
       <p style="margin:0;max-width:22rem">SEO and social media services that help websites rank on Google, get more traffic and turn visitors into customers.</p>
     </div>
     <div>
@@ -312,12 +317,12 @@ footer h4{color:var(--ink);font-size:.95rem;margin-bottom:10px}
     </div>
   </div>
   <div class="foot-bottom">
-    <span>© 2026 Muhammad Kaleem · Johar Town, Lahore, Pakistan</span>
-    <span>SEO Expert | Social Media Expert</span>
+    <span>© 2026 Muhammad Kaleem SEO Expert · Johar Town, Lahore, Pakistan</span>
+    <span>Muhammad Kaleem SEO Expert | Social Media Expert</span>
   </div>
 </div></footer>
 
-<a class="wa-float" href="https://wa.me/923410011343?text=Assalamualaikum%20Malik%2C%20mujhe%20SEO%20service%20chahiye.%20Meri%20website%3A%20" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+<a class="wa-float" href="https://wa.me/923410011343?text=Hello%20Muhammad%20Kaleem%2C%20I%20need%20SEO%20services.%20My%20website%3A%20" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
   WhatsApp
 </a>
@@ -340,128 +345,128 @@ var ICONS = {
 
 var SERVICES = [
   {id:'on-page-seo', icon:'onpage', name:'On-Page SEO',
-   desc:'Har page ko Google ke liye perfect banana — taake Google samjhe aap ka page kis topic par hai aur usay rank kare.',
+   desc:'Making every page perfect for Google — so Google understands what your page is about and ranks it.',
    items:['Title tags & meta descriptions','Heading structure (H1–H3)','Keyword placement & content optimization','Internal linking','Image alt text & URL structure','Content writing / blog optimization']},
   {id:'off-page-seo', icon:'offpage', name:'Off-Page SEO',
-   desc:'Website ke bahar se authority build karna — quality backlinks aur brand mentions jo rankings upar le jate hain.',
+   desc:'Building authority outside your website — quality backlinks and brand mentions that push rankings up.',
    items:['High-authority backlinks','Profile & directory listings','Social bookmarking','Forum & community links','Brand mentions','Competitor backlink analysis']},
   {id:'technical-seo', icon:'technical', name:'Technical SEO',
-   desc:'Website ki speed, indexing aur structure fix karna — taake Google har page ko crawl aur index kar sake.',
-   items:['Full technical SEO audit','Site speed optimization','Google Search Console setup & fixes','XML sitemap & robots.txt','Mobile-friendliness fixes','Indexing issues solve karna']},
+   desc:'Fixing your website speed, indexing, and structure — so Google can crawl and index every page.',
+   items:['Full technical SEO audit','Site speed optimization','Google Search Console setup & fixes','XML sitemap & robots.txt','Mobile-friendliness fixes','Fixing indexing issues']},
   {id:'link-building', icon:'link', name:'Link Building',
-   desc:'Safe, white-hat link building jo long-term rankings de — spam links nahi, sirf relevant aur quality websites se links.',
+   desc:'Safe, white-hat link building for long-term rankings — no spam links, only links from relevant, quality websites.',
    items:['Niche-relevant backlinks','Manual outreach links','Do-follow & no-follow mix','Anchor text planning','Link quality report (DA/DR)','Spam link cleanup guidance']},
   {id:'guest-posting', icon:'guest', name:'Guest Posting',
-   desc:'Doosri websites par quality articles publish kar ke powerful backlinks aur referral traffic lana.',
+   desc:'Publishing quality articles on other websites to earn powerful backlinks and referral traffic.',
    items:['Niche guest post sites','Article writing included','Natural anchor text','Permanent posts','Live link report','Blog outreach service']},
   {id:'keyword-research', icon:'keyword', name:'Keyword Research',
-   desc:'Wo keywords dhoondhna jin par log asal mein search karte hain — aur jin par rank karna mumkin bhi ho.',
+   desc:'Finding the keywords people actually search for — and that you can realistically rank for.',
    items:['Keyword list with search volume','Low-competition keywords','Long-tail keyword ideas','Competitor keyword analysis','Blog topic ideas','Keyword mapping for pages']},
   {id:'local-seo', icon:'local', name:'Local SEO',
-   desc:'Apne sheher aur area mein Google par nazar aana — shops, clinics, restaurants aur local businesses ke liye.',
+   desc:'Showing up on Google in your city and area — for shops, clinics, restaurants, and local businesses.',
    items:['Google Business Profile optimization','Google Maps ranking','Local citations & listings','Reviews strategy','“Near me” keyword targeting','Local landing pages']},
   {id:'social-media', icon:'social', name:'Social Media Marketing',
-   desc:'Facebook, Instagram aur YouTube par professional presence — profile optimization, content aur growth.',
+   desc:'A professional presence on Facebook, Instagram, and YouTube — profile optimization, content, and growth.',
    items:['Profile & page optimization','Content planning','Post design guidance','Hashtag & caption strategy','YouTube channel SEO','Monthly growth report']}
 ];
 
 var PROJECTS = [
   {domain:'pass4fure.com', url:'https://pass4fure.com', name:'Pass4Fure', client:'Nevka Systems',
-   desc:'Exam preparation website — on-page SEO, keyword targeting aur content structure par kaam.',
+   desc:'Exam preparation website — on-page SEO, keyword targeting, and content structure work.',
    tags:['On-Page SEO','Keyword Research','Content SEO']},
   {domain:'study4exam.com', url:'https://study4exam.com', name:'Study4Exam', client:'Education / Exam Prep',
-   desc:'Study aur exam material website — blog content optimization aur internal linking.',
+   desc:'Study and exam material website — blog content optimization and internal linking.',
    tags:['Blog SEO','Internal Linking','On-Page SEO']},
   {domain:'truckrepairspecialist.com', url:'https://truckrepairspecialist.com', name:'Truck Repair Specialist', client:'Auto / Truck Repair',
-   desc:'Truck repair service website — service pages optimization aur local search visibility.',
+   desc:'Truck repair service website — service page optimization and local search visibility.',
    tags:['Local SEO','Service Pages','Technical SEO']},
   {domain:'detral.com', url:'https://detral.com', name:'Detral', client:'Business Website',
-   desc:'Business website — technical audit, on-page optimization aur off-page link building.',
+   desc:'Business website — technical audit, on-page optimization, and off-page link building.',
    tags:['Technical SEO','Link Building','Guest Posting']}
 ];
 
 var POSTS = [
-  {slug:'seo-kya-hai', cat:'SEO Basics', date:'28 Dec 2026', read:'5 min read',
-   title:'SEO Kya Hai? Beginners Ke Liye Complete Guide',
-   excerpt:'SEO ka matlab hai apni website ko Google search mein upar lana — bina ads ke. Is guide mein simple alfaz mein samjhen ke SEO kaise kaam karta hai.',
+  {slug:'what-is-seo', cat:'SEO Basics', date:'Dec 28, 2026', read:'5 min read',
+   title:'What Is SEO? A Complete Guide for Beginners',
+   excerpt:'SEO means getting your website to the top of Google search — without ads. This guide explains, in simple words, how SEO works.',
    body:[
-     ['p','SEO ka full form hai Search Engine Optimization. Jab koi Google par kuch search karta hai — maslan “best shoes in Lahore” — Google sab se relevant websites ko pehle dikhata hai. SEO wo kaam hai jis se aap ki website un pehle results mein aati hai.'],
-     ['h','SEO kyun zaroori hai?'],
-     ['p','Zyada tar log Google ke pehle page se aage nahi jate. Agar aap ki website pehle page par nahi hai, to customers aap ko dhoondh hi nahi payenge — wo aap ke competitor ke paas chale jayenge. Ads band karte hi traffic band ho jata hai, lekin SEO se aane wala traffic long-term chalta rehta hai.'],
-     ['h','SEO ke 3 main hisse'],
-     ['ul',['On-Page SEO — website ke andar ka kaam: titles, content, keywords, internal links.','Off-Page SEO — website ke bahar ka kaam: backlinks, guest posts, brand mentions.','Technical SEO — website ki speed, mobile view, indexing aur structure.']],
-     ['p','Teeno hisse mil kar kaam karte hain. Sirf backlinks bana lena ya sirf content likh lena kaafi nahi hota — Google un websites ko rank karta hai jo har taraf se strong hon.'],
-     ['callout','Agar aap ki website Google par nazar nahi aa rahi, to pehle free audit karwayen. WhatsApp par apni website ka link bhejen: +92-3410011343 — main bata dunga ke masla kahan hai.'],
-     ['h','SEO mein result kitne time mein aata hai?'],
-     ['p','SEO ads ki tarah foran result nahi deta. Aam tor par 2–4 months mein movement nazar aana shuru hoti hai, aur strong rankings 6 months tak ban jati hain — ye competition aur website ki halat par depend karta hai. Jo koi “1 week mein #1 rank” ka wada kare, us se bachen.']
+     ['p','SEO stands for Search Engine Optimization. When someone searches on Google — for example, “best shoes in Lahore” — Google shows the most relevant websites first. SEO is the work that gets your website into those top results.'],
+     ['h','Why does SEO matter?'],
+     ['p','Most people never go past the first page of Google. If your website is not on the first page, customers will not find you — they will go to your competitor instead. Ad traffic stops the moment you stop paying, but traffic from SEO keeps coming for the long term.'],
+     ['h','The 3 main parts of SEO'],
+     ['ul',['On-Page SEO — work inside your website: titles, content, keywords, and internal links.','Off-Page SEO — work outside your website: backlinks, guest posts, and brand mentions.','Technical SEO — website speed, mobile view, indexing, and structure.']],
+     ['p','All three parts work together. Building backlinks alone, or writing content alone, is not enough — Google ranks websites that are strong in every area.'],
+     ['callout','If your website is not showing up on Google, start with a free audit. Send your website link on WhatsApp: +92-3410011343 — I will tell you where the problem is.'],
+     ['h','How long does SEO take to show results?'],
+     ['p','SEO does not give instant results like ads. Movement usually starts within 2–4 months, and strong rankings can build within 6 months — it depends on competition and the condition of your website. Stay away from anyone who promises “#1 ranking in 1 week.”']
    ]},
-  {slug:'on-page-seo-checklist', cat:'On-Page SEO', date:'26 Dec 2026', read:'6 min read',
-   title:'On-Page SEO Checklist: Har Page Ke Liye 10 Zaroori Cheezen',
-   excerpt:'Title tag se internal linking tak — wo 10 cheezen jo har page par theek honi chahiye agar aap Google mein rank karna chahte hain.',
+  {slug:'on-page-seo-checklist', cat:'On-Page SEO', date:'Dec 26, 2026', read:'6 min read',
+   title:'On-Page SEO Checklist: 10 Essentials for Every Page',
+   excerpt:'From title tags to internal linking — the 10 things every page needs if you want to rank on Google.',
    body:[
-     ['p','On-page SEO wo kaam hai jo aap apni website ke andar karte hain. Ye sab se pehla step hai — agar page khud optimized nahi, to backlinks bhi zyada faida nahi denge.'],
-     ['h','10-point checklist'],
-     ['ul',['Title tag mein main keyword — shuru mein rakhen, 60 characters ke andar.','Meta description — 155 characters, keyword ke sath, click karne par majboor kare.','Sirf ek H1 heading — page ka main topic.','H2/H3 subheadings — content ko sections mein baanten.','URL short aur saaf — maslan /seo-services/ , numbers aur fazool words nahi.','Keyword pehle 100 words mein naturally aaye.','Images par alt text — Google ko batata hai image kis baare mein hai.','Internal links — apne doosre relevant pages ko link karen.','Content length — topic ko achi tarah cover karen, copy-paste bilkul nahi.','Mobile friendly — zyada tar traffic mobile se aata hai.']],
-     ['h','Sab se common galti'],
-     ['p','Keyword stuffing — ek hi keyword baar baar zabardasti ghusana. Google ab smart hai; natural likhen, insanon ke liye likhen, keyword khud naturally aa jayega.'],
-     ['callout','Apne pages ki on-page optimization karwani hai? Order form se service choose karen ya WhatsApp karen: +92-3410011343.']
+     ['p','On-page SEO is the work you do inside your own website. It is the first step — if the page itself is not optimized, even backlinks will not help much.'],
+     ['h','The 10-point checklist'],
+     ['ul',['Main keyword in the title tag — near the start, within 60 characters.','Meta description — 155 characters, with the keyword, written to earn the click.','Only one H1 heading — the main topic of the page.','H2/H3 subheadings — break the content into clear sections.','Short, clean URL — for example /seo-services/, with no numbers or extra words.','Keyword appears naturally in the first 100 words.','Alt text on images — it tells Google what the image is about.','Internal links — link to your other relevant pages.','Content length — cover the topic well, and never copy-paste.','Mobile friendly — most traffic comes from mobile phones.']],
+     ['h','The most common mistake'],
+     ['p','Keyword stuffing — forcing the same keyword in again and again. Google is smart now; write naturally, write for people, and the keyword will fit in on its own.'],
+     ['callout','Want your pages optimized? Choose a service on the order form or message me on WhatsApp: +92-3410011343.']
    ]},
-  {slug:'backlinks-kya-hote-hain', cat:'Link Building', date:'24 Dec 2026', read:'5 min read',
-   title:'Backlinks Kya Hote Hain Aur Kyun Zaroori Hain?',
-   excerpt:'Backlink Google ke liye ek vote ki tarah hai. Samjhen ke quality backlinks rankings ko kaise upar le jate hain — aur spam links kyun nuqsan dete hain.',
+  {slug:'what-are-backlinks', cat:'Link Building', date:'Dec 24, 2026', read:'5 min read',
+   title:'What Are Backlinks, and Why Do They Matter?',
+   excerpt:'A backlink is like a vote for Google. Learn how quality backlinks lift rankings — and why spam links cause damage.',
    body:[
-     ['p','Jab koi doosri website aap ki website ko link karti hai, usay backlink kehte hain. Google ke liye ye ek vote hai: “ye website bharose ke qabil hai.” Jitne zyada quality votes, utni achi ranking.'],
-     ['h','Quality backlink kaisa hota hai?'],
-     ['ul',['Relevant website se ho — aap ke topic se milti julti site.','Real traffic wali site ho, sirf links bechne ke liye bani hui na ho.','Anchor text natural ho — har link par ek hi keyword nahi.','Article ke andar ho, footer ya sidebar mein chhupa hua na ho.']],
-     ['h','Spam links ka nuqsan'],
-     ['p','Hazaron saste spam links khareedna website ko Google penalty dilwa sakta hai. Ranking upar jane ke bajaye website search se ghayab ho sakti hai. Is liye main sirf white-hat, manual link building karta hun.'],
-     ['callout','Guest posting aur link building service ke liye WhatsApp karen: +92-3410011343. Har link ki live report milegi.']
+     ['p','When another website links to your website, that link is called a backlink. For Google, it is a vote that says, “this website can be trusted.” The more quality votes you have, the better your ranking.'],
+     ['h','What does a quality backlink look like?'],
+     ['ul',['It comes from a relevant website — one related to your topic.','The site has real traffic; it was not built only to sell links.','The anchor text is natural — not the same keyword on every link.','The link sits inside an article, not hidden in a footer or sidebar.']],
+     ['h','The damage from spam links'],
+     ['p','Buying thousands of cheap spam links can get your website penalized by Google. Instead of ranking higher, your site can disappear from search. That is why I only do white-hat, manual link building.'],
+     ['callout','For guest posting and link building services, message me on WhatsApp: +92-3410011343. You will get a live report for every link.']
    ]},
-  {slug:'keyword-research-guide', cat:'Keyword Research', date:'22 Dec 2026', read:'6 min read',
-   title:'Keyword Research Kaise Karen: Sahi Keywords Dhoondhne Ka Tareeqa',
-   excerpt:'Galat keyword par mehnat karna waqt zaya karna hai. Seekhen ke search volume, competition aur intent dekh kar sahi keyword kaise choose karte hain.',
+  {slug:'keyword-research-guide', cat:'Keyword Research', date:'Dec 22, 2026', read:'6 min read',
+   title:'How to Do Keyword Research: Finding the Right Keywords',
+   excerpt:'Working on the wrong keyword wastes your time. Learn how to choose the right keyword by looking at search volume, competition, and intent.',
    body:[
-     ['p','Keyword research SEO ki bunyaad hai. Aap ko wo words target karne hain jo log asal mein Google par likhte hain — wo nahi jo aap samajhte hain ke log likhte honge.'],
-     ['h','3 cheezen dekhen'],
-     ['ul',['Search volume — mahine mein kitne log ye search karte hain?','Competition — is keyword par pehle se kitni strong websites rank kar rahi hain?','Search intent — search karne wala khareedna chahta hai, seekhna chahta hai, ya koi jagah dhoondh raha hai?']],
-     ['h','Long-tail keywords ka faida'],
-     ['p','“Shoes” par rank karna bohat mushkil hai, lekin “running shoes for men in Pakistan” par rank karna asaan bhi hai aur is par aane wala visitor khareedne ke zyada qareeb bhi hota hai. Nayi websites ko long-tail keywords se shuru karna chahiye.'],
-     ['h','Competitor se seekhen'],
-     ['p','Dekhen ke aap ke competitors kin keywords par rank kar rahe hain. Wahan se aap ko ready-made ideas mil jate hain ke market mein demand kis cheez ki hai.'],
-     ['callout','Keyword research service mein aap ko volume aur competition ke sath complete keyword list milegi. Order ke liye WhatsApp: +92-3410011343.']
+     ['p','Keyword research is the foundation of SEO. You need to target the words people actually type into Google — not the words you think they type.'],
+     ['h','Look at these 3 things'],
+     ['ul',['Search volume — how many people search for this every month?','Competition — how many strong websites already rank for this keyword?','Search intent — does the searcher want to buy, to learn, or to find a place?']],
+     ['h','The power of long-tail keywords'],
+     ['p','Ranking for “shoes” is very hard, but ranking for “running shoes for men in Pakistan” is easier — and that visitor is also much closer to buying. New websites should start with long-tail keywords.'],
+     ['h','Learn from your competitors'],
+     ['p','Look at which keywords your competitors rank for. That gives you ready-made ideas about what the market actually wants.'],
+     ['callout','My keyword research service gives you a complete keyword list with volume and competition. To order, WhatsApp: +92-3410011343.']
    ]},
-  {slug:'local-seo-google-maps', cat:'Local SEO', date:'20 Dec 2026', read:'5 min read',
-   title:'Local SEO: Google Maps Par Apna Business Kaise Upar Layen',
-   excerpt:'Jab koi “near me” search karta hai to Google Maps ke results sab se pehle aate hain. Apne business ko wahan lane ka tareeqa.',
+  {slug:'local-seo-google-maps', cat:'Local SEO', date:'Dec 20, 2026', read:'5 min read',
+   title:'Local SEO: How to Rank Your Business Higher on Google Maps',
+   excerpt:'When someone searches “near me,” Google Maps results come first. Here is how to get your business up there.',
    body:[
-     ['p','Agar aap ki shop, clinic, restaurant ya service kisi sheher mein hai, to aap ke customers Google par “near me” ya sheher ka naam likh kar search karte hain. Local SEO aap ko un results mein upar lata hai.'],
-     ['h','Pehla step: Google Business Profile'],
-     ['ul',['Business ka sahi naam, address aur phone number.','Sahi category choose karen — ye ranking ka bara factor hai.','Asli photos lagayen — shop, team, products.','Opening hours update rakhen.','Har review ka jawab den — ache ka bhi, bure ka bhi.']],
-     ['h','Reviews kyun important hain'],
-     ['p','Zyada aur ache reviews wale businesses Maps par upar aate hain aur customers bhi unhi ko choose karte hain. Khush customers se politely review ki request karna sab se asaan tareeqa hai.'],
-     ['callout','Local SEO service — Google Business Profile optimization se Maps ranking tak. WhatsApp: +92-3410011343.']
+     ['p','If your shop, clinic, restaurant, or service is in a specific city, your customers search Google with “near me” or the city name. Local SEO gets you to the top of those results.'],
+     ['h','First step: Google Business Profile'],
+     ['ul',['Your correct business name, address, and phone number.','Choose the right category — it is a major ranking factor.','Add real photos — your shop, team, and products.','Keep your opening hours up to date.','Reply to every review — the good ones and the bad ones.']],
+     ['h','Why reviews matter'],
+     ['p','Businesses with more, better reviews rank higher on Maps, and customers choose them too. Politely asking happy customers for a review is the easiest way to get them.'],
+     ['callout','Local SEO service — from Google Business Profile optimization to Maps ranking. WhatsApp: +92-3410011343.']
    ]},
-  {slug:'guest-posting-guide', cat:'Guest Posting', date:'18 Dec 2026', read:'5 min read',
-   title:'Guest Posting Kya Hai? Quality Backlinks Ka Behtareen Tareeqa',
-   excerpt:'Doosri websites par article likh kar powerful backlink lena — guest posting kaam kaise karti hai aur is se faida kyun hota hai.',
+  {slug:'guest-posting-guide', cat:'Guest Posting', date:'Dec 18, 2026', read:'5 min read',
+   title:'What Is Guest Posting? The Best Way to Earn Quality Backlinks',
+   excerpt:'Writing an article on another website to earn a powerful backlink — how guest posting works and why it helps.',
    body:[
-     ['p','Guest posting ka matlab hai kisi doosri website ke blog par apna article publish karna, jis mein aap ki website ka link ho. Ye link building ka sab se trusted tareeqa mana jata hai kyun ke link ek real article ke andar, relevant topic par hota hai.'],
-     ['h','Guest posting ke faide'],
-     ['ul',['High-authority website se strong backlink.','Us website ke readers se referral traffic.','Aap ke brand ki pehchan aur trust barhta hai.','Permanent link — article jab tak live hai, link kaam karta hai.']],
-     ['h','Achi guest post kaisi hoti hai?'],
-     ['p','Article asal mein useful ho, website ke topic se relevant ho, aur link naturally fit ho — zabardasti ghusaya hua na lage. Sirf link ke liye likha gaya kamzor content Google pehchan leta hai.'],
-     ['callout','Meri guest posting service mein article writing aur live link report dono shamil hain. Details ke liye WhatsApp: +92-3410011343.']
+     ['p','Guest posting means publishing your article on another website’s blog, with a link to your website inside it. It is considered the most trusted link building method because the link sits inside a real article on a relevant topic.'],
+     ['h','Benefits of guest posting'],
+     ['ul',['A strong backlink from a high-authority website.','Referral traffic from that website’s readers.','Your brand becomes better known and more trusted.','A permanent link — as long as the article is live, the link works.']],
+     ['h','What makes a good guest post?'],
+     ['p','The article is genuinely useful, relevant to the website’s topic, and the link fits naturally — it does not look forced. Google can spot weak content written only for a link.'],
+     ['callout','My guest posting service includes article writing and a live link report. For details, WhatsApp: +92-3410011343.']
    ]}
 ];
 
 var FAQS = [
-  ['SEO service ki price kya hai?','Price website ke size, competition aur service par depend karti hai — ek chhoti business website aur ek bari e-commerce site ka kaam ek jaisa nahi hota. WhatsApp par apni website ka link bhejen, main dekh kar exact quote dunga. Koi hidden charges nahi honge.'],
-  ['Result kitne time mein milega?','Aam tor par 2–4 months mein rankings aur traffic mein movement nazar aati hai. SEO long-term kaam hai — jo “1 week mein #1” ka wada kare wo jhoot bol raha hai. Main har month progress report dunga taake aap ko khud nazar aaye ke kaam ho raha hai.'],
-  ['Kya aap meri website ka free audit karenge?','Ji haan. WhatsApp (+92-3410011343) par apni website ka link bhejen, main basic audit kar ke bata dunga ke main masle kya hain aur kin services ki zaroorat hai. Phir order karna ya na karna aap ki marzi hai.'],
-  ['Payment kaise hogi?','Order confirm hone par payment ki details WhatsApp par share ki jayengi. Kaam shuru karne se pehle sab kuch clear hoga — kya deliver hoga, kitne time mein, aur report kab milegi.'],
-  ['Kya aap sirf ek service bhi dete hain?','Bilkul. Agar aap ko sirf guest posting, sirf keyword research ya sirf technical audit chahiye to sirf wahi order kar sakte hain. Monthly complete SEO package bhi available hai.'],
-  ['Aap kahan se kaam karte hain?','Main Johar Town, Lahore, Pakistan se hun aur remote kaam karta hun — Pakistan ke ilawa doosre mulkon ke clients ke sath bhi online kaam ho sakta hai. Communication WhatsApp aur email par hogi.'],
-  ['Social media service mein kya shamil hai?','Facebook, Instagram aur YouTube profile/page optimization, content planning, caption aur hashtag strategy, aur channel SEO. Ye service SEO ke sath bhi le sakte hain aur alag bhi.']
+  ['How much does an SEO service cost?','The price depends on your website size, competition, and the service you need — a small business website and a large e-commerce site are not the same job. Send your website link on WhatsApp and I will review it and give you an exact quote. There are no hidden charges.'],
+  ['How long until I see results?','Rankings and traffic usually start moving within 2–4 months. SEO is long-term work — anyone promising “#1 in 1 week” is not telling the truth. I send a progress report every month so you can see the work yourself.'],
+  ['Will you audit my website for free?','Yes. Send your website link on WhatsApp (+92-3410011343) and I will run a basic audit and tell you the main problems and which services you need. After that, ordering is completely up to you.'],
+  ['How does payment work?','Once your order is confirmed, payment details are shared on WhatsApp. Everything is clear before work begins — what will be delivered, how long it will take, and when you will get your report.'],
+  ['Can I order just one service?','Absolutely. If you only need guest posting, keyword research, or a technical audit, you can order just that. A complete monthly SEO package is also available.'],
+  ['Where do you work from?','I am based in Johar Town, Lahore, Pakistan, and I work remotely — I can work online with clients in Pakistan and other countries. We communicate on WhatsApp and email.'],
+  ['What is included in the social media service?','Facebook, Instagram, and YouTube profile and page optimization, content planning, caption and hashtag strategy, and channel SEO. You can take this service with SEO or on its own.']
 ];
 
 var app = document.getElementById('app');
@@ -479,40 +484,40 @@ function projCard(p){
 }
 function postCard(p){
   return '<a class="article" href="#/blog/'+p.slug+'"><div class="meta"><span class="tag green">'+p.cat+'</span><span>'+p.date+'</span><span>'+p.read+'</span></div>'+
-  '<h3>'+esc(p.title)+'</h3><p>'+p.excerpt+'</p><span class="read">Poora article parhen →</span></a>';
+  '<h3>'+esc(p.title)+'</h3><p>'+p.excerpt+'</p><span class="read">Read the full article →</span></a>';
 }
 function ctaBand(){
   return '<section class="block"><div class="cta"><p class="kicker">Free SEO Audit</p>'+
-  '<h2>Apni website Google par upar lana chahte hain?</h2>'+
-  '<p>WhatsApp par apni website ka link bhejen — main free basic audit kar ke bata dunga ke masla kahan hai aur ranking kaise behtar hogi.</p>'+
-  '<p style="margin:14px 0 0"><a class="btn wa" href="https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Assalamualaikum Malik, mujhe apni website ka free SEO audit chahiye. Meri website: ')+'" target="_blank" rel="noopener">WhatsApp par free audit len</a>'+
-  '<a class="btn ghost" style="color:#fff;border-color:#5b7ba6" href="#/order">Order form bharen</a></p></div></section>';
+  '<h2>Want your website higher on Google?</h2>'+
+  '<p>Send your website link on WhatsApp — I will run a free basic audit and tell you where the problem is and how your ranking can improve.</p>'+
+  '<p style="margin:14px 0 0"><a class="btn wa" href="https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Hello Muhammad Kaleem, I would like a free SEO audit of my website. My website: ')+'" target="_blank" rel="noopener">Get a free audit on WhatsApp</a>'+
+  '<a class="btn ghost" style="color:#fff;border-color:#5b7ba6" href="#/order">Fill out the order form</a></p></div></section>';
 }
 
 function pageHome(){
-  document.title = 'Muhammad Kaleem — SEO Expert | SEO Services, Link Building & Guest Posting';
+  document.title = 'Muhammad Kaleem SEO Expert | SEO Services, Link Building & Guest Posting';
   app.innerHTML =
   '<div class="hero"><div class="hero-grid"><div>'+
-    '<p class="kicker">SEO Expert · Social Media Expert · Lahore, Pakistan</p>'+
-    '<h1>Main aap ki website ko <em>Google ke pehle page</em> par lata hun</h1>'+
-    '<p class="lead">Assalamualaikum, main <b>Muhammad Kaleem</b> hun — SEO Expert. On-page, off-page, technical SEO, link building aur guest posting ke zariye websites ki ranking, traffic aur sales barhana mera kaam hai.</p>'+
+    '<p class="kicker">Muhammad Kaleem SEO Expert · Social Media Expert · Lahore, Pakistan</p>'+
+    '<h1>I get your website onto <em>the first page of Google</em></h1>'+
+    '<p class="lead">Hello, I am <b>Muhammad Kaleem SEO Expert</b>. I help websites grow their rankings, traffic, and sales through on-page, off-page, and technical SEO, link building, and guest posting.</p>'+
     '<ul class="hero-points">'+
-      '<li>'+ICONS.check+' White-hat SEO — Google ki guidelines ke mutabiq, penalty ka koi risk nahi</li>'+
-      '<li>'+ICONS.check+' Har kaam ki clear report — kya kiya, kahan link laga, ranking kahan gayi</li>'+
-      '<li>'+ICONS.check+' Free basic audit — pehle masla samjhen, phir order karen</li>'+
+      '<li>'+ICONS.check+' White-hat SEO — fully within Google guidelines, with no penalty risk</li>'+
+      '<li>'+ICONS.check+' A clear report for all work — what was done, where links were placed, and where rankings moved</li>'+
+      '<li>'+ICONS.check+' Free basic audit — understand the problem first, then order</li>'+
     '</ul>'+
-    '<p style="margin:16px 0 0"><a class="btn" href="#/order">SEO Service Order Karen</a><a class="btn ghost" href="#/services">Services Dekhen</a></p>'+
-    '<p class="hero-meta">Direct baat karen: <b>WhatsApp +92-3410011343</b> · <b>muhammadkaleem22431@gmail.com</b></p>'+
+    '<p style="margin:16px 0 0"><a class="btn" href="#/order">Order SEO Services</a><a class="btn ghost" href="#/services">View Services</a></p>'+
+    '<p class="hero-meta">Talk to me directly: <b>WhatsApp +92-3410011343</b> · <b>muhammadkaleem22431@gmail.com</b></p>'+
   '</div>'+
   '<div class="serp" aria-label="Example Google search result showing a website ranking first">'+
     '<div class="serp-bar"><i></i><i></i><i></i><span>google.com/search</span></div>'+
     '<div class="serp-body">'+
-      '<div class="serp-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> seo services in pakistan</div>'+
-      '<div class="serp-result top"><span class="rank-badge">#1 RANK</span><div class="url">yourwebsite.com</div><div class="ttl">Aap Ki Website — Google Ke Pehle Page Par</div><p class="desc">Sahi on-page SEO, quality backlinks aur technical fixes ke baad aap ki website yahan nazar aayegi — jahan customers click karte hain.</p></div>'+
-      '<div class="serp-result"><span class="rank-badge grey">#2</span><div class="url">competitor-website.com</div><div class="ttl">Competitor Website</div><p class="desc">Jo website SEO nahi karti, wo neeche chali jati hai.</p></div>'+
-      '<div class="serp-result"><span class="rank-badge grey">#3</span><div class="url">another-website.com</div><div class="ttl">Another Website</div><p class="desc">Pehle 3 results ko sab se zyada clicks milte hain.</p></div>'+
+      '<div class="serp-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> seo services in the usa</div>'+
+      '<div class="serp-result top"><span class="rank-badge">#1 RANK</span><div class="url">yourwebsite.com</div><div class="ttl">Your Website — On the First Page of Google</div><p class="desc">With the right on-page SEO, quality backlinks, and technical fixes, your website will show up here — where customers click.</p></div>'+
+      '<div class="serp-result"><span class="rank-badge grey">#2</span><div class="url">competitor-website.com</div><div class="ttl">Competitor Website</div><p class="desc">Websites that skip SEO slide down the results.</p></div>'+
+      '<div class="serp-result"><span class="rank-badge grey">#3</span><div class="url">another-website.com</div><div class="ttl">Another Website</div><p class="desc">The top 3 results get the most clicks.</p></div>'+
     '</div>'+
-    '<div class="serp-chart"><p>Organic traffic growth — sahi SEO ke sath</p>'+
+    '<div class="serp-chart"><p>Organic traffic growth — with the right SEO</p>'+
     '<svg viewBox="0 0 520 130" role="img" aria-label="Line chart showing organic traffic growing over time">'+
       '<defs><linearGradient id="gfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e9f6e" stop-opacity=".32"/><stop offset="1" stop-color="#0e9f6e" stop-opacity="0"/></linearGradient></defs>'+
       '<path d="M8 112 L90 104 L170 92 L250 74 L330 56 L410 34 L512 14 L512 126 L8 126 Z" fill="url(#gfill)"/>'+
@@ -523,57 +528,57 @@ function pageHome(){
   '<div class="stats">'+
     '<div class="stat"><b>8<span>+</span></b><span class="lbl">SEO &amp; social media services</span></div>'+
     '<div class="stat"><b>4</b><span class="lbl">Live projects — pass4fure, Study4exam, Truckrepairspecialist, Detral</span></div>'+
-    '<div class="stat"><b>100<span>%</span></b><span class="lbl">White-hat kaam, har link ki report</span></div>'+
-    '<div class="stat"><b>Free</b><span class="lbl">Basic SEO audit WhatsApp par</span></div>'+
+    '<div class="stat"><b>100<span>%</span></b><span class="lbl">White-hat work, with a report for every link</span></div>'+
+    '<div class="stat"><b>Free</b><span class="lbl">Basic SEO audit on WhatsApp</span></div>'+
   '</div></div>'+
 
-  '<section class="block"><div class="sec-head"><div><p class="kicker">Meri Services</p><h2>Jo SEO service chahiye, sab yahan hai</h2>'+
-  '<p>Ek service alag bhi order kar sakte hain, ya complete monthly SEO package bhi. Har service ke neeche “Order” dabayen — form khul jayega.</p></div>'+
-  '<a class="more" href="#/services">Saari services detail mein →</a></div>'+
+  '<section class="block"><div class="sec-head"><div><p class="kicker">My Services</p><h2>Every SEO service you need, all in one place</h2>'+
+  '<p>Order a single service on its own, or choose a complete monthly SEO package. Click “Order” under any service and the form will open.</p></div>'+
+  '<a class="more" href="#/services">See all services in detail →</a></div>'+
   '<div class="services">'+SERVICES.map(svcCard).join('')+'</div></section>'+
 
-  '<section class="block"><div class="band"><p class="kicker">Kaam Ka Tareeqa</p><h2>Order se result tak — 5 simple steps</h2>'+
-  '<p>Koi confusion nahi. Har step par aap ko pata hoga ke kya ho raha hai.</p>'+
+  '<section class="block"><div class="band"><p class="kicker">How It Works</p><h2>From order to results — 5 simple steps</h2>'+
+  '<p>No confusion. You will know exactly what is happening at every step.</p>'+
   '<div class="steps">'+
-    '<div class="step"><span class="n">STEP 01</span><h3>Free Audit</h3><p>WhatsApp par website ka link bhejen. Main check kar ke masle aur mauqe bata dunga.</p></div>'+
-    '<div class="step"><span class="n">STEP 02</span><h3>Plan &amp; Quote</h3><p>Kin services ki zaroorat hai, kitna time lagega aur price kya hogi — sab pehle clear.</p></div>'+
-    '<div class="step"><span class="n">STEP 03</span><h3>On-Page &amp; Technical</h3><p>Pehle website ke andar ke masle fix — titles, content, speed, indexing.</p></div>'+
-    '<div class="step"><span class="n">STEP 04</span><h3>Links &amp; Guest Posts</h3><p>Phir quality backlinks aur guest posts se website ki authority barhayenge.</p></div>'+
-    '<div class="step"><span class="n">STEP 05</span><h3>Report &amp; Growth</h3><p>Har kaam ki report aur ranking progress — taake result aap ko khud nazar aaye.</p></div>'+
+    '<div class="step"><span class="n">STEP 01</span><h3>Free Audit</h3><p>Send your website link on WhatsApp. I will review it and explain the problems and opportunities.</p></div>'+
+    '<div class="step"><span class="n">STEP 02</span><h3>Plan &amp; Quote</h3><p>Which services you need, how long it will take, and what it will cost — all clear up front.</p></div>'+
+    '<div class="step"><span class="n">STEP 03</span><h3>On-Page &amp; Technical</h3><p>First, we fix the issues inside your website — titles, content, speed, and indexing.</p></div>'+
+    '<div class="step"><span class="n">STEP 04</span><h3>Links &amp; Guest Posts</h3><p>Then we build your website authority with quality backlinks and guest posts.</p></div>'+
+    '<div class="step"><span class="n">STEP 05</span><h3>Report &amp; Growth</h3><p>A report on all work and ranking progress — so you can see the results yourself.</p></div>'+
   '</div></div></section>'+
 
-  '<section class="block"><div class="sec-head"><div><p class="kicker">Projects</p><h2>Jin websites par kaam kiya</h2>'+
-  '<p>Ye mere key projects hain — har card par click kar ke live website dekh sakte hain.</p></div>'+
-  '<a class="more" href="#/projects">Projects page →</a></div>'+
+  '<section class="block"><div class="sec-head"><div><p class="kicker">Projects</p><h2>Websites I have worked on</h2>'+
+  '<p>These are my key projects — click any card to view the live website.</p></div>'+
+  '<a class="more" href="#/projects">View the projects page →</a></div>'+
   '<div class="projects">'+PROJECTS.map(projCard).join('')+'</div></section>'+
 
-  '<section class="block"><div class="sec-head"><div><p class="kicker">Packages</p><h2>Apni zaroorat ke hisaab se package choose karen</h2>'+
-  '<p>Exact price website dekh kar quote ki jayegi — pehle free audit, phir final quote. Koi hidden charges nahi.</p></div></div>'+
+  '<section class="block"><div class="sec-head"><div><p class="kicker">Packages</p><h2>Choose the package that fits your needs</h2>'+
+  '<p>Your exact price is quoted after I review your website — free audit first, then a final quote. No hidden charges.</p></div></div>'+
   '<div class="packs">'+
-    '<div class="pack"><h3>Basic</h3><p class="for">Nayi ya chhoti website ke liye — shuruaat yahan se.</p><ul>'+
-      '<li>Complete website SEO audit</li><li>Keyword research (main keywords)</li><li>On-page SEO — 5 pages tak</li><li>Google Search Console setup</li><li>Basic technical fixes</li></ul>'+
-      '<a class="btn ghost" href="#/order?package=Basic">Basic Package Order Karen</a></div>'+
-    '<div class="pack featured"><h3>Standard<span class="rec">Recommended</span></h3><p class="for">Business websites ke liye — ranking aur traffic dono.</p><ul>'+
-      '<li>Basic package ki sab cheezen</li><li>On-page SEO — 15 pages tak</li><li>Blog content optimization</li><li>Quality backlinks + guest posts</li><li>Local SEO (agar applicable ho)</li><li>Monthly progress report</li></ul>'+
-      '<a class="btn" href="#/order?package=Standard">Standard Package Order Karen</a></div>'+
-    '<div class="pack"><h3>Premium</h3><p class="for">Competition wale niches aur bari websites ke liye.</p><ul>'+
-      '<li>Standard package ki sab cheezen</li><li>Complete technical SEO</li><li>Zyada guest posts &amp; link building</li><li>Social media marketing shamil</li><li>Competitor analysis</li><li>Priority support WhatsApp par</li></ul>'+
-      '<a class="btn ghost" href="#/order?package=Premium">Premium Package Order Karen</a></div>'+
+    '<div class="pack"><h3>Basic</h3><p class="for">For new or small websites — the perfect place to start.</p><ul>'+
+      '<li>Complete website SEO audit</li><li>Keyword research (main keywords)</li><li>On-page SEO — up to 5 pages</li><li>Google Search Console setup</li><li>Basic technical fixes</li></ul>'+
+      '<a class="btn ghost" href="#/order?package=Basic">Order the Basic Package</a></div>'+
+    '<div class="pack featured"><h3>Standard<span class="rec">Recommended</span></h3><p class="for">For business websites — rankings and traffic together.</p><ul>'+
+      '<li>Everything in the Basic package</li><li>On-page SEO — up to 15 pages</li><li>Blog content optimization</li><li>Quality backlinks + guest posts</li><li>Local SEO (if applicable)</li><li>Monthly progress report</li></ul>'+
+      '<a class="btn" href="#/order?package=Standard">Order the Standard Package</a></div>'+
+    '<div class="pack"><h3>Premium</h3><p class="for">For competitive niches and larger websites.</p><ul>'+
+      '<li>Everything in the Standard package</li><li>Complete technical SEO</li><li>More guest posts &amp; link building</li><li>Social media marketing included</li><li>Competitor analysis</li><li>Priority support on WhatsApp</li></ul>'+
+      '<a class="btn ghost" href="#/order?package=Premium">Order the Premium Package</a></div>'+
   '</div></section>'+
 
-  '<section class="block"><div class="sec-head"><div><p class="kicker">SEO Blog</p><h2>SEO seekhen — simple alfaz mein</h2>'+
-  '<p>Blog par main SEO ki useful baaten asaan Roman Urdu/English mein samjhata hun.</p></div>'+
-  '<a class="more" href="#/blog">Saare articles →</a></div>'+
+  '<section class="block"><div class="sec-head"><div><p class="kicker">SEO Blog</p><h2>Learn SEO — in simple words</h2>'+
+  '<p>On the blog, I explain useful SEO topics in clear, simple English.</p></div>'+
+  '<a class="more" href="#/blog">All articles →</a></div>'+
   '<div class="articles">'+POSTS.slice(0,3).map(postCard).join('')+'</div></section>'+
 
   ctaBand();
 }
 
 function pageServices(){
-  document.title = 'SEO Services — Muhammad Kaleem | On-Page, Off-Page, Technical, Link Building, Guest Posting';
+  document.title = 'SEO Services — Muhammad Kaleem SEO Expert | On-Page, Off-Page, Technical, Link Building, Guest Posting';
   app.innerHTML = crumb([['Home','#/'],['Services']])+
   '<p class="kicker">Services</p><h1 style="font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:900">SEO Services</h1>'+
-  '<p class="lead">Har service alag bhi mil sakti hai aur complete monthly package mein bhi. Jo chahiye us ke neeche Order dabayen, ya WhatsApp par pooch len: <b>+92-3410011343</b>.</p>'+
+  '<p class="lead">Every service is available on its own or as part of a complete monthly package. Click Order under the service you need, or ask me on WhatsApp: <b>+92-3410011343</b>.</p>'+
   '<div class="services" style="grid-template-columns:repeat(2,1fr)" id="svcGrid">'+
   SERVICES.map(function(s,i){
     return '<article class="svc"><div class="num">SERVICE 0'+(i+1)+'</div><div class="icon">'+ICONS[s.icon]+'</div>'+
@@ -587,27 +592,27 @@ function pageServices(){
 function pageProjects(){
   document.title = 'Projects — Muhammad Kaleem SEO Expert';
   app.innerHTML = crumb([['Home','#/'],['Projects']])+
-  '<p class="kicker">Portfolio</p><h1 style="font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:900">Mere Projects</h1>'+
-  '<p class="lead">In websites par maine SEO ka kaam kiya hai. Har card par click kar ke live website khol sakte hain.</p>'+
+  '<p class="kicker">Portfolio</p><h1 style="font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:900">My Projects</h1>'+
+  '<p class="lead">I have done SEO work on these websites. Click any card to open the live website.</p>'+
   '<div class="projects">'+PROJECTS.map(projCard).join('')+'</div>'+
   '<section class="block"><div class="two">'+
-    '<div class="panel"><h3>Aap ki website bhi yahan aa sakti hai</h3><p>Exam prep, auto repair, business websites — mukhtalif niches mein kaam ka tajurba hai. Aap ki website jis niche ki bhi ho, pehle free audit mein main bata dunga ke ranking ka plan kya hoga.</p><a class="btn" href="#/order">Apna Project Shuru Karen</a></div>'+
-    '<div class="panel"><h3>Kaam mein kya shamil hota hai</h3><p>Har project mein website ki halat ke hisaab se on-page optimization, technical fixes, keyword targeting, content improvement aur quality link building shamil hoti hai — sath mein clear progress report.</p><a class="btn ghost" href="#/services">Services Dekhen</a></div>'+
+    '<div class="panel"><h3>Your website could be next</h3><p>I have experience across different niches — exam prep, auto repair, and business websites. Whatever your niche, the free audit will show you the ranking plan for your website.</p><a class="btn" href="#/order">Start Your Project</a></div>'+
+    '<div class="panel"><h3>What the work includes</h3><p>Every project includes on-page optimization, technical fixes, keyword targeting, content improvement, and quality link building, based on your website’s condition — plus a clear progress report.</p><a class="btn ghost" href="#/services">View Services</a></div>'+
   '</div></section>'+ ctaBand();
 }
 
 function pageBlog(){
-  document.title = 'SEO Blog — Muhammad Kaleem | SEO Tips in Simple Words';
+  document.title = 'SEO Blog — Muhammad Kaleem SEO Expert | SEO Tips in Simple Words';
   app.innerHTML = crumb([['Home','#/'],['Blog']])+
   '<p class="kicker">Blog</p><h1 style="font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:900">SEO Blog</h1>'+
-  '<p class="lead">SEO, link building, guest posting aur local SEO par simple aur practical articles — taake aap ko samajh aaye ke aap ki website ke liye kya zaroori hai.</p>'+
+  '<p class="lead">Simple, practical articles on SEO, link building, guest posting, and local SEO — so you understand what your website really needs.</p>'+
   '<div class="articles">'+POSTS.map(postCard).join('')+'</div>'+ ctaBand();
 }
 
 function pagePost(slug){
   var p = POSTS.filter(function(x){return x.slug===slug})[0];
   if(!p) return pageNotFound();
-  document.title = p.title + ' — Muhammad Kaleem SEO Blog';
+  document.title = p.title + ' — Muhammad Kaleem SEO Expert Blog';
   var body = p.body.map(function(b){
     if(b[0]==='h') return '<h2>'+esc(b[1])+'</h2>';
     if(b[0]==='ul') return '<ul>'+b[1].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
@@ -616,23 +621,23 @@ function pagePost(slug){
   }).join('');
   var more = POSTS.filter(function(x){return x.slug!==slug}).slice(0,3);
   app.innerHTML = crumb([['Home','#/'],['Blog','#/blog'],[p.cat]])+
-  '<div class="prose"><div class="meta mono" style="font-size:.8rem;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px"><span class="tag green">'+p.cat+'</span><span>'+p.date+'</span><span>'+p.read+'</span><span>By Muhammad Kaleem</span></div>'+
+  '<div class="prose"><div class="meta mono" style="font-size:.8rem;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px"><span class="tag green">'+p.cat+'</span><span>'+p.date+'</span><span>'+p.read+'</span><span>By Muhammad Kaleem SEO Expert</span></div>'+
   '<h1 style="font-size:clamp(2rem,5vw,3.1rem);font-weight:900;margin-bottom:14px">'+esc(p.title)+'</h1>'+
   '<p style="font-size:1.12rem">'+p.excerpt+'</p>'+ body +
-  '<p style="margin-top:26px"><a class="btn wa" href="https://wa.me/'+WHATSAPP+'" target="_blank" rel="noopener">WhatsApp par sawal poochhen</a><a class="btn ghost" href="#/order">SEO Order Karen</a></p></div>'+
-  '<section class="block"><div class="sec-head"><div><h2>Aur articles parhen</h2></div><a class="more" href="#/blog">Saare articles →</a></div>'+
+  '<p style="margin-top:26px"><a class="btn wa" href="https://wa.me/'+WHATSAPP+'" target="_blank" rel="noopener">Ask a question on WhatsApp</a><a class="btn ghost" href="#/order">Order SEO</a></p></div>'+
+  '<section class="block"><div class="sec-head"><div><h2>Read more articles</h2></div><a class="more" href="#/blog">All articles →</a></div>'+
   '<div class="articles">'+more.map(postCard).join('')+'</div></section>';
 }
 
 function pageAbout(){
-  document.title = 'About Muhammad Kaleem — SEO Expert | Social Media Expert';
+  document.title = 'About Muhammad Kaleem SEO Expert | Social Media Expert';
   app.innerHTML = crumb([['Home','#/'],['About']])+
-  '<p class="kicker">About Me</p><h1 style="font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:900">Muhammad Kaleem</h1>'+
-  '<p class="lead"><b>SEO Expert | Social Media Expert</b> — Johar Town, Lahore, Pakistan se. Main websites ko Google par rank karne, organic traffic barhane aur social media par professional presence banane mein madad karta hun.</p>'+
+  '<p class="kicker">About Me</p><h1 style="font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:900">Muhammad Kaleem SEO Expert</h1>'+
+  '<p class="lead"><b>SEO Expert | Social Media Expert</b> — based in Johar Town, Lahore, Pakistan. I help websites rank on Google, grow organic traffic, and build a professional presence on social media.</p>'+
   '<div class="two">'+
-    '<div class="panel"><h3>Mera kaam</h3>'+
-    '<p>Main on-page SEO, off-page SEO, technical SEO, link building, guest posting, keyword research, local SEO aur social media marketing ki services deta hun. Mera tareeqa simple hai: pehle website ko achi tarah samjho, phir sahi keywords par sahi kaam karo, aur har step ki report do.</p>'+
-    '<p>Main sirf white-hat SEO karta hun — aisi techniques jo Google ki guidelines ke mutabiq hon aur long-term result den. Shortcut aur spam se website ko nuqsan hota hai, is liye main wo kaam nahi karta.</p>'+
+    '<div class="panel"><h3>My work</h3>'+
+    '<p>I offer on-page SEO, off-page SEO, technical SEO, link building, guest posting, keyword research, local SEO, and social media marketing. My approach is simple: understand the website first, do the right work on the right keywords, and report every step.</p>'+
+    '<p>I only do white-hat SEO — techniques that follow Google guidelines and deliver long-term results. Shortcuts and spam hurt websites, so I do not do that kind of work.</p>'+
     '<div class="skills">'+['On-Page SEO','Off-Page SEO','Technical SEO','Link Building','Guest Posting','Keyword Research','Local SEO','Blog Writing','Social Media Marketing','Google Search Console'].map(function(s){return '<span class="tag">'+s+'</span>'}).join('')+'</div></div>'+
     '<div class="panel"><h3>Contact &amp; details</h3><div class="contact-rows">'+
       '<a href="https://wa.me/'+WHATSAPP+'" target="_blank" rel="noopener"><span>WhatsApp</span><b>+92-3410011343</b></a>'+
@@ -641,86 +646,86 @@ function pageAbout(){
       '<div><span>Working style</span><b>Remote — worldwide clients</b></div>'+
       '<div><span>Education</span><b>MS — Bahauddin Zakariya University, Multan</b></div>'+
     '</div>'+
-    '<p style="margin-top:18px"><a class="btn wa" href="https://wa.me/'+WHATSAPP+'" target="_blank" rel="noopener">WhatsApp Karen</a><a class="btn ghost" href="#/order">Order Form</a></p></div>'+
+    '<p style="margin-top:18px"><a class="btn wa" href="https://wa.me/'+WHATSAPP+'" target="_blank" rel="noopener">Message on WhatsApp</a><a class="btn ghost" href="#/order">Order Form</a></p></div>'+
   '</div>'+
-  '<section class="block"><div class="sec-head"><div><h2>Key projects</h2></div><a class="more" href="#/projects">Projects page →</a></div>'+
+  '<section class="block"><div class="sec-head"><div><h2>Key projects</h2></div><a class="more" href="#/projects">View the projects page →</a></div>'+
   '<div class="projects">'+PROJECTS.map(projCard).join('')+'</div></section>'+ ctaBand();
 }
 
 function pageFaq(){
-  document.title = 'FAQ — Muhammad Kaleem SEO Services';
+  document.title = 'FAQ — Muhammad Kaleem SEO Expert';
   app.innerHTML = crumb([['Home','#/'],['FAQ']])+
-  '<p class="kicker">Sawal Jawab</p><h1 style="font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:900">Aksar Poochhe Jane Wale Sawal</h1>'+
-  '<p class="lead">Order se pehle jo sawal aam tor par poochhe jate hain, un ke jawab yahan hain. Aur sawal ho to WhatsApp karen: <b>+92-3410011343</b>.</p>'+
+  '<p class="kicker">Questions &amp; Answers</p><h1 style="font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:900">Frequently Asked Questions</h1>'+
+  '<p class="lead">Here are the answers to the questions people usually ask before ordering. Have another question? Message me on WhatsApp: <b>+92-3410011343</b>.</p>'+
   '<div style="max-width:50rem">'+FAQS.map(function(f){return '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>'}).join('')+'</div>'+
   ctaBand();
 }
 
 function pageOrder(params){
-  document.title = 'Order SEO Service — Muhammad Kaleem';
+  document.title = 'Order SEO Service — Muhammad Kaleem SEO Expert';
   params = params || {};
   var chosenService = SERVICES.filter(function(s){return s.id===params.service})[0] || null;
   var chosenPackage = ['Basic','Standard','Premium'].indexOf(params.package) > -1 ? params.package : '';
 
-  var serviceOptions = '<option value="">— Service choose karen —</option>' +
+  var serviceOptions = '<option value="">— Choose a service —</option>' +
     SERVICES.map(function(s){return '<option value="'+s.name+'"'+(chosenService&&chosenService.id===s.id?' selected':'')+'>'+s.name+'</option>'}).join('') +
     '<option value="Complete Monthly SEO Package">Complete Monthly SEO Package</option>'+
     '<option value="Free SEO Audit">Free SEO Audit</option>'+
-    '<option value="Not sure — mashwara chahiye">Not sure — mashwara chahiye</option>';
+    '<option value="Not sure — I need advice">Not sure — I need advice</option>';
 
   app.innerHTML = crumb([['Home','#/'],['Order']])+
-  '<p class="kicker">Order Form</p><h1 style="font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:900">SEO Service Order Karen</h1>'+
-  '<p class="lead">Form bharen aur <b>“WhatsApp par order bhejen”</b> dabayen — aap ka order seedha mere WhatsApp <b>+92-3410011343</b> par tayyar message ki surat mein khul jayega, bas Send dabana hoga. Email se bhejna ho to wo button bhi hai.</p>'+
+  '<p class="kicker">Order Form</p><h1 style="font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:900">Order SEO Services</h1>'+
+  '<p class="lead">Fill out the form and click <b>“Send order on WhatsApp”</b> — your order will open as a ready-to-send message to my WhatsApp <b>+92-3410011343</b>. Just press Send. Prefer email? That button is here too.</p>'+
   '<div class="order-grid"><form class="order-form" id="orderForm" novalidate>'+
     '<div class="field-row">'+
-      '<div class="field"><label for="oName">Aap ka naam *</label><input id="oName" type="text" autocomplete="name" placeholder="e.g. Ahmed Khan" required></div>'+
-      '<div class="field"><label for="oContact">WhatsApp number ya email *</label><input id="oContact" type="text" autocomplete="tel" placeholder="Jis par main reply kar sakun" required></div>'+
+      '<div class="field"><label for="oName">Your name *</label><input id="oName" type="text" autocomplete="name" placeholder="e.g. Ahmed Khan" required></div>'+
+      '<div class="field"><label for="oContact">WhatsApp number or email *</label><input id="oContact" type="text" autocomplete="tel" placeholder="So I can reply to you" required></div>'+
     '</div>'+
-    '<div class="field"><label for="oWebsite">Aap ki website ka link *</label><input id="oWebsite" type="text" inputmode="url" placeholder="e.g. www.yourwebsite.com" required></div>'+
+    '<div class="field"><label for="oWebsite">Your website link *</label><input id="oWebsite" type="text" inputmode="url" placeholder="e.g. www.yourwebsite.com" required></div>'+
     '<div class="field-row">'+
       '<div class="field"><label for="oService">Service *</label><select id="oService" required>'+serviceOptions+'</select></div>'+
-      '<div class="field"><label for="oPackage">Package <span class="hint">(agar package lena hai)</span></label><select id="oPackage">'+
-        '<option value="">— Koi package nahi / sirf service —</option>'+
+      '<div class="field"><label for="oPackage">Package <span class="hint">(if you want a package)</span></label><select id="oPackage">'+
+        '<option value="">— No package / service only —</option>'+
         ['Basic','Standard','Premium'].map(function(p){return '<option value="'+p+'"'+(chosenPackage===p?' selected':'')+'>'+p+' Package</option>'}).join('')+
       '</select></div>'+
     '</div>'+
     '<div class="field-row">'+
-      '<div class="field"><label for="oGoal">Aap ka main goal</label><select id="oGoal">'+
-        '<option>Google par ranking behtar karna</option><option>Zyada website traffic</option><option>Zyada sales / customers</option>'+
-        '<option>Google Maps par upar aana (Local)</option><option>Backlinks / guest posts chahiye</option><option>Social media growth</option>'+
+      '<div class="field"><label for="oGoal">Your main goal</label><select id="oGoal">'+
+        '<option>Improve my Google rankings</option><option>More website traffic</option><option>More sales / customers</option>'+
+        '<option>Rank higher on Google Maps (Local)</option><option>I need backlinks / guest posts</option><option>Social media growth</option>'+
       '</select></div>'+
       '<div class="field"><label for="oBudget">Budget range <span class="hint">(optional)</span></label><select id="oBudget">'+
-        '<option value="">— Batana nahi chahte —</option><option>PKR 10,000 se kam</option><option>PKR 10,000 – 25,000</option>'+
-        '<option>PKR 25,000 – 50,000</option><option>PKR 50,000 se zyada</option><option>Monthly package chahiye</option>'+
+        '<option value="">— Prefer not to say —</option><option>Under PKR 10,000</option><option>PKR 10,000 – 25,000</option>'+
+        '<option>PKR 25,000 – 50,000</option><option>Over PKR 50,000</option><option>I want a monthly package</option>'+
       '</select></div>'+
     '</div>'+
-    '<div class="field"><label for="oNotes">Apni website / zaroorat ke baare mein likhen <span class="hint">(optional)</span></label>'+
-    '<textarea id="oNotes" placeholder="Maslan: Meri shop ki website hai, Lahore mein customers chahiye. Website nayi hai, Google par nazar nahi aati…"></textarea></div>'+
+    '<div class="field"><label for="oNotes">Tell me about your website / needs <span class="hint">(optional)</span></label>'+
+    '<textarea id="oNotes" placeholder="For example: I have a shop website and need customers in my city. The website is new and does not show up on Google…"></textarea></div>'+
     '<div class="order-actions">'+
-      '<button class="btn wa" type="button" id="waOrder">WhatsApp par order bhejen</button>'+
-      '<button class="btn ghost" type="submit">Email se order bhejen</button>'+
-      '<button class="btn ghost" type="button" id="copyOrder">Order details copy karen</button>'+
+      '<button class="btn wa" type="button" id="waOrder">Send order on WhatsApp</button>'+
+      '<button class="btn ghost" type="submit">Send order by email</button>'+
+      '<button class="btn ghost" type="button" id="copyOrder">Copy order details</button>'+
     '</div>'+
     '<p class="order-status" id="orderStatus" aria-live="polite"></p>'+
-    '<p class="small">Is page par koi payment nahi hoti. Order WhatsApp <b>+92-3410011343</b> par jayega (ya email <b>'+EMAIL+'</b> par), phir main free audit kar ke final quote aur plan bataunga.</p>'+
+    '<p class="small">No payment happens on this page. Your order goes to WhatsApp <b>+92-3410011343</b> (or email <b>'+EMAIL+'</b>), then I will run a free audit and share your final quote and plan.</p>'+
   '</form>'+
-  '<aside class="panel summary"><h3 style="margin-top:0">Aap ka order</h3><div id="orderSummary"></div>'+
-  '<ol class="osteps"><li>Form bharen — naam, website aur service</li><li>“WhatsApp par order bhejen” dabayen</li><li>Main free audit kar ke quote aur plan dunga</li><li>Confirm karne par kaam shuru, report ke sath</li></ol>'+
-  '<p class="small" style="margin-top:14px">Form nahi bharna? Seedha WhatsApp karen:<br><a href="https://wa.me/'+WHATSAPP+'" target="_blank" rel="noopener" style="font-weight:800;color:var(--accent-ink)">+92-3410011343</a></p></aside></div>';
+  '<aside class="panel summary"><h3 style="margin-top:0">Your order</h3><div id="orderSummary"></div>'+
+  '<ol class="osteps"><li>Fill out the form — name, website, and service</li><li>Click “Send order on WhatsApp”</li><li>I run a free audit and share your quote and plan</li><li>Once confirmed, work begins, with reporting</li></ol>'+
+  '<p class="small" style="margin-top:14px">Do not want to fill out the form? Message me directly on WhatsApp:<br><a href="https://wa.me/'+WHATSAPP+'" target="_blank" rel="noopener" style="font-weight:800;color:var(--accent-ink)">+92-3410011343</a></p></aside></div>';
 
   function el(id){return document.getElementById(id)}
   function renderSummary(){
     el('orderSummary').innerHTML = '<dl>'+
-      '<div><dt>Service</dt><dd>'+esc(el('oService').value || '— choose karen —')+'</dd></div>'+
-      '<div><dt>Package</dt><dd>'+esc(el('oPackage').value ? el('oPackage').value+' Package' : 'Sirf service')+'</dd></div>'+
+      '<div><dt>Service</dt><dd>'+esc(el('oService').value || '— please choose —')+'</dd></div>'+
+      '<div><dt>Package</dt><dd>'+esc(el('oPackage').value ? el('oPackage').value+' Package' : 'Service only')+'</dd></div>'+
       '<div><dt>Website</dt><dd>'+esc(el('oWebsite').value.trim() || '—')+'</dd></div>'+
       '<div><dt>Goal</dt><dd>'+esc(el('oGoal').value)+'</dd></div>'+
       (el('oBudget').value ? '<div><dt>Budget</dt><dd>'+esc(el('oBudget').value)+'</dd></div>' : '')+
-      '</dl><p class="small">Final price free audit ke baad quote ki jayegi.</p>';
+      '</dl><p class="small">Your final price will be quoted after the free audit.</p>';
   }
   function orderText(){
-    var lines = ['Assalamualaikum Malik, mujhe SEO service order karni hai.','',
-      'Naam: ' + el('oName').value.trim(),
+    var lines = ['Hello Muhammad Kaleem, I would like to order SEO services.','',
+      'Name: ' + el('oName').value.trim(),
       'Contact: ' + el('oContact').value.trim(),
       'Website: ' + el('oWebsite').value.trim(),
       'Service: ' + el('oService').value];
@@ -733,10 +738,10 @@ function pageOrder(params){
   function validate(){
     var status = el('orderStatus');
     var checks = [
-      ['oName','Pehle apna naam likhen.'],
-      ['oContact','Apna WhatsApp number ya email likhen taake main reply kar sakun.'],
-      ['oWebsite','Apni website ka link likhen.'],
-      ['oService','Service choose karen.']
+      ['oName','Please enter your name first.'],
+      ['oContact','Please enter your WhatsApp number or email so I can reply.'],
+      ['oWebsite','Please enter your website link.'],
+      ['oService','Please choose a service.']
     ];
     for(var i=0;i<checks.length;i++){
       if(!el(checks[i][0]).value.trim()){
@@ -755,14 +760,14 @@ function pageOrder(params){
 
   el('waOrder').addEventListener('click',function(){
     if(!validate()) return;
-    el('orderStatus').textContent = 'WhatsApp khul raha hai — order tayyar hai, bas Send dabayen.';
+    el('orderStatus').textContent = 'WhatsApp is opening — your order is ready, just press Send.';
     el('orderStatus').className = 'order-status';
     window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(orderText()),'_blank');
   });
   el('orderForm').addEventListener('submit',function(e){
     e.preventDefault();
     if(!validate()) return;
-    el('orderStatus').textContent = 'Aap ki email app khul rahi hai — order tayyar hai, bas Send dabayen.';
+    el('orderStatus').textContent = 'Your email app is opening — your order is ready, just press Send.';
     el('orderStatus').className = 'order-status';
     var a = document.createElement('a');
     a.href = 'mailto:'+EMAIL+'?subject='+encodeURIComponent('SEO Order: '+el('oService').value)+'&body='+encodeURIComponent(orderText());
@@ -771,25 +776,25 @@ function pageOrder(params){
   el('copyOrder').addEventListener('click',function(){
     if(!validate()) return;
     var done = function(){
-      el('orderStatus').textContent = 'Order details copy ho gayi hain — WhatsApp ya email mein paste kar ke bhej den.';
+      el('orderStatus').textContent = 'Order details copied — paste them into WhatsApp or email and send.';
       el('orderStatus').className = 'order-status';
     };
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(orderText()).then(done,function(){
-        el('orderStatus').textContent = 'Copy nahi ho saka — WhatsApp wala button use karen.';
+        el('orderStatus').textContent = 'Copy failed — please use the WhatsApp button.';
         el('orderStatus').className = 'order-status err';
       });
     } else {
-      el('orderStatus').textContent = 'Copy is browser mein available nahi — WhatsApp wala button use karen.';
+      el('orderStatus').textContent = 'Copy is not available in this browser — please use the WhatsApp button.';
       el('orderStatus').className = 'order-status err';
     }
   });
 }
 
 function pageNotFound(){
-  document.title = 'Page Not Found — Muhammad Kaleem SEO';
-  app.innerHTML = '<p class="kicker">404</p><h1 style="font-size:clamp(2.2rem,5.5vw,3.4rem);font-weight:900">Ye page nahi mila</h1>'+
-  '<p class="lead">Lagta hai link galat hai. Home page se shuru karen ya services dekhen.</p>'+
+  document.title = 'Page Not Found — Muhammad Kaleem SEO Expert';
+  app.innerHTML = '<p class="kicker">404</p><h1 style="font-size:clamp(2.2rem,5.5vw,3.4rem);font-weight:900">Page not found</h1>'+
+  '<p class="lead">That link does not look right. Start from the home page or view the services.</p>'+
   '<p><a class="btn" href="#/">Home Page</a><a class="btn ghost" href="#/services">SEO Services</a></p>';
 }
 
