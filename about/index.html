@@ -26,7 +26,10 @@ gtag('config','G-BRSN5FB61G',{'send_page_view':false});
   var lastPageViewKey='';
   window.trackGaPageView=function(){
     try{
-      var pagePath=location.pathname+location.search;
+      /* __routePath is the canonical clean route set by the router, so a
+         trailing-slash URL (GitHub Pages folder redirect) and the preview
+         hash route both report the same clean page_path. */
+      var pagePath=window.__routePath||(location.pathname+location.search);
       /* Live site origin is known, so page_location is the full clean
          URL on GitHub Pages without reading the preview address. */
       var pageLocation=(pagePath==='/kaleem'||pagePath.indexOf('/kaleem/')===0||pagePath.indexOf('/kaleem?')===0)
@@ -93,7 +96,7 @@ gtag('config','G-BRSN5FB61G',{'send_page_view':false});
       trackGaEvent(eventName,{
         'link_url':cleanLinkUrl(href,resolved),
         'link_placement':linkPlacement(a),
-        'page_path':location.pathname+location.search,
+        'page_path':window.__routePath||(location.pathname+location.search),
         'page_title':document.title||''
       });
     }catch(err){}
@@ -1215,13 +1218,24 @@ function pageOrder(params){
 function pageNotFound(){
   setMeta('Page Not Found, Muhammad Kaleem SEO Expert', 'That page was not found. View SEO services, projects and the SEO blog by Muhammad Kaleem SEO Expert.', '/');
   app.innerHTML = '<p class="kicker">404</p><h1 style="font-size:clamp(2.2rem,5.5vw,3.4rem);font-weight:900">Page not found</h1>'+
-  '<p class="lead">That link does not look right. Start from the home page or view the services.</p>'+
-  '<p><a class="btn" href="/kaleem/">Home Page</a><a class="btn ghost" href="/kaleem/services">SEO Services</a></p>';
+  '<p class="lead">That link does not look right, but everything else is here. Start from the home page, or go straight to the services, projects, blog or about page.</p>'+
+  '<p><a class="btn" href="/kaleem/">Home Page</a><a class="btn ghost" href="/kaleem/services">SEO Services</a>'+
+  '<a class="btn ghost" href="/kaleem/projects">Projects</a><a class="btn ghost" href="/kaleem/blog">Blog</a>'+
+  '<a class="btn ghost" href="/kaleem/about">About</a></p>';
 }
 
-/* Clean-path routing (no hash). Live base is /kaleem on GitHub Pages;
-   anywhere else (preview) the current directory is the base so links
-   still navigate inside this page. */
+/* Clean-path routing (no hash) on the live site. Live base is /kaleem on
+   GitHub Pages, where each route is also a real folder, so GitHub Pages
+   redirects /kaleem/services to /kaleem/services/ — the router therefore
+   normalizes trailing slashes (and /index.html) for every route, blog
+   articles included, and rewrites the address bar back to the clean
+   no-trailing-slash URL that the sitemap and canonical tags use.
+
+   Anywhere else (the Muse preview / sandboxed iframe) the server only
+   serves this one page: changing the path with pushState points the
+   shell at a route it cannot load ("Something went wrong"). So in
+   preview the same routes travel in the hash (#/services) and the path
+   never changes. Links are rewritten to match (fixInternalLinks). */
 var ON_KALEEM = location.pathname === '/kaleem' || location.pathname.indexOf('/kaleem/') === 0;
 var BASE_PATH;
 if(ON_KALEEM){
@@ -1231,25 +1245,80 @@ if(ON_KALEEM){
   var routeSuffix = startPath.match(/^(.*)\/(services|projects|blog|about|faq|order)(\/[^\/]+)?\/?$/);
   BASE_PATH = routeSuffix ? routeSuffix[1] : startPath.replace(/\/$/, '');
 }
+var KNOWN_ROUTES = ['services','projects','blog','about','faq','order'];
 
 function parseRoute(){
-  var path = location.pathname;
-  if(BASE_PATH && path.indexOf(BASE_PATH) === 0) path = path.slice(BASE_PATH.length);
-  var parts = path.split('/').filter(Boolean).map(function(part){
+  var rawPath, rawSearch = '';
+  if(!ON_KALEEM && location.hash.indexOf('#/') === 0){
+    var h = location.hash.slice(1);
+    var qi = h.indexOf('?');
+    rawPath = qi > -1 ? h.slice(0, qi) : h;
+    rawSearch = qi > -1 ? h.slice(qi + 1) : '';
+  } else {
+    rawPath = location.pathname;
+    rawSearch = location.search.replace(/^\?/, '');
+    /* Strip the base only on a segment boundary (/kaleem, /kaleem/...). */
+    if(BASE_PATH && (rawPath === BASE_PATH || rawPath.indexOf(BASE_PATH + '/') === 0)){
+      rawPath = rawPath.slice(BASE_PATH.length);
+    }
+  }
+  /* Splitting on '/' and dropping empties normalizes trailing slashes
+     and duplicate slashes for every route, blog articles included. */
+  var parts = rawPath.split('/').filter(Boolean).map(function(part){
     try { return decodeURIComponent(part); } catch(e){ return part; }
   });
+  if(parts.length && /^index\.html?$/i.test(parts[parts.length - 1])) parts.pop();
+  /* If the base was mis-detected and a known route appears later in the
+     path (e.g. /some/preview/base/services), route from there. */
+  if(parts.length > 1 && KNOWN_ROUTES.indexOf(parts[0].toLowerCase()) === -1){
+    for(var i = 1; i < parts.length; i++){
+      if(KNOWN_ROUTES.indexOf(parts[i].toLowerCase()) > -1){ parts = parts.slice(i); break; }
+    }
+  }
+  parts = parts.map(function(part){ return part.toLowerCase(); });
   var params = {};
-  location.search.replace(/^\?/, '').split('&').forEach(function(pair){
+  rawSearch.split('&').forEach(function(pair){
     if(!pair) return;
     var kv = pair.split('=');
     try { params[decodeURIComponent(kv[0])] = decodeURIComponent((kv[1] || '').replace(/\+/g, ' ')); }
     catch(e){ params[kv[0]] = kv[1] || ''; }
   });
-  return {parts: parts, params: params};
+  return {parts: parts, params: params, search: rawSearch,
+          path: parts.length ? '/' + parts.join('/') : '/'};
 }
 
-/* Old hash links (e.g. /kaleem/#/services) -> clean path, replacing history */
+function isKnownRoute(parts){
+  if(parts.length === 0) return true;
+  if(parts.length === 1) return KNOWN_ROUTES.indexOf(parts[0]) > -1;
+  if(parts.length === 2 && parts[0] === 'blog'){
+    return POSTS.some(function(p){ return p.slug === parts[1]; });
+  }
+  return false;
+}
+
+/* Rewrite the address bar to the canonical clean URL: no trailing slash
+   (except home), no /index.html. replaceState, so no reload and no extra
+   history entry; unknown routes keep the URL the visitor typed. */
+function normalizeUrl(r){
+  if(!isKnownRoute(r.parts)) return;
+  var search = r.search ? '?' + r.search : '';
+  try{
+    if(ON_KALEEM){
+      var canonical = '/kaleem' + (r.path === '/' ? '/' : r.path) + search;
+      if(location.pathname + location.search !== canonical){
+        history.replaceState(null, '', canonical);
+      }
+    } else if(location.hash.indexOf('#/') === 0){
+      var hash = '#' + r.path + search;
+      if(location.hash !== hash) history.replaceState(null, '', hash);
+    }
+  }catch(e){}
+}
+
+/* Old hash links (e.g. /kaleem/#/services) -> clean path, replacing
+   history. Live site only: in preview the hash IS the route. */
 function redirectHashLink(){
+  if(!ON_KALEEM) return false;
   var h = location.hash;
   if(h.indexOf('#/') !== 0 && h !== '#') return false;
   var clean = h === '#' ? '/' : h.slice(1);
@@ -1257,51 +1326,96 @@ function redirectHashLink(){
   var path = qIndex > -1 ? clean.slice(0, qIndex) : clean;
   var search = qIndex > -1 ? clean.slice(qIndex) : '';
   if(path.charAt(0) !== '/') path = '/' + path;
-  history.replaceState(null, '', BASE_PATH + path + search);
+  path = path.replace(/\/index\.html?$/, '').replace(/\/{2,}/g, '/');
+  if(path.length > 1) path = path.replace(/\/$/, '');
+  history.replaceState(null, '', '/kaleem' + (path === '/' ? '/' : path) + search);
   return true;
 }
 
-/* In preview (not /kaleem) point internal links at the preview base */
+/* In preview point internal links at hash routes, so a tap never asks
+   the shell/server for a path it does not serve. On the live site the
+   clean /kaleem/... hrefs stay exactly as written. */
 function fixInternalLinks(){
-  if(BASE_PATH === '/kaleem') return;
+  if(ON_KALEEM) return;
   Array.prototype.forEach.call(document.querySelectorAll('a[href^="/kaleem/"], a[href="/kaleem"]'), function(a){
-    a.setAttribute('href', BASE_PATH + a.getAttribute('href').slice('/kaleem'.length));
+    var rest = a.getAttribute('href').slice('/kaleem'.length) || '/';
+    a.setAttribute('href', '#' + rest);
   });
+}
+
+function closeMenu(){
+  var menu = document.getElementById('navlinks');
+  var btn = document.getElementById('menuBtn');
+  if(menu) menu.classList.remove('open');
+  if(btn){
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', 'Open menu');
+  }
 }
 
 function route(){
-  var r = parseRoute();
-  var parts = r.parts;
   var active = 'home';
-  if(parts.length === 0){ pageHome(); active='home'; }
-  else if(parts[0]==='services' && parts.length === 1){ pageServices(); active='services'; }
-  else if(parts[0]==='projects' && parts.length === 1){ pageProjects(); active='projects'; }
-  else if(parts[0]==='blog' && parts[1] && parts.length === 2){ pagePost(parts[1]); active='blog'; }
-  else if(parts[0]==='blog' && parts.length === 1){ pageBlog(); active='blog'; }
-  else if(parts[0]==='about' && parts.length === 1){ pageAbout(); active='about'; }
-  else if(parts[0]==='faq' && parts.length === 1){ pageFaq(); active='faq'; }
-  else if(parts[0]==='order' && parts.length === 1){ pageOrder(r.params); active='order'; }
-  else { pageNotFound(); active=''; }
-  Array.prototype.forEach.call(document.querySelectorAll('#navlinks a'),function(a){
+  var r = {parts: [], params: {}, search: '', path: '/'};
+  try{
+    r = parseRoute();
+    var parts = r.parts;
+    normalizeUrl(r);
+    if(parts.length === 0){ pageHome(); active = 'home'; }
+    else if(parts[0] === 'services' && parts.length === 1){ pageServices(); active = 'services'; }
+    else if(parts[0] === 'projects' && parts.length === 1){ pageProjects(); active = 'projects'; }
+    else if(parts[0] === 'blog' && parts.length === 2){ pagePost(parts[1]); active = 'blog'; }
+    else if(parts[0] === 'blog' && parts.length === 1){ pageBlog(); active = 'blog'; }
+    else if(parts[0] === 'about' && parts.length === 1){ pageAbout(); active = 'about'; }
+    else if(parts[0] === 'faq' && parts.length === 1){ pageFaq(); active = 'faq'; }
+    else if(parts[0] === 'order' && parts.length === 1){ pageOrder(r.params); active = 'order'; }
+    else { pageNotFound(); active = ''; }
+  }catch(err){
+    /* Never throw, never blank: any routing/render error lands on the
+       friendly in-site 404 view. */
+    active = '';
+    try{ pageNotFound(); }
+    catch(e){
+      app.innerHTML = '<p class="kicker">404</p><h1 style="font-size:clamp(2.2rem,5.5vw,3.4rem);font-weight:900">Page not found</h1>' +
+      '<p class="lead">That link does not look right. <a href="' + (ON_KALEEM ? '/kaleem/' : '#/') + '">Go to the home page</a>.</p>';
+    }
+  }
+  closeMenu();
+  Array.prototype.forEach.call(document.querySelectorAll('#navlinks a'), function(a){
     a.classList.toggle('active', a.dataset.route === active && active !== 'order');
   });
   fixInternalLinks();
-  /* Manual GA4 page_view for the initial load and every clean-route
-     change (title is already updated by setMeta above). Guarded and
+  /* Canonical clean route for GA4, whichever form the URL arrived in. */
+  window.__routePath = '/kaleem' + (r.path === '/' ? '/' : r.path) +
+    (r.search ? '?' + r.search : '');
+  /* Manual GA4 page_view for the initial load and every route change
+     (title is already updated by setMeta above). Guarded and
      de-duplicated inside trackGaPageView. */
   try{
-    if(typeof window.trackGaPageView==='function') window.trackGaPageView();
+    if(typeof window.trackGaPageView === 'function') window.trackGaPageView();
   }catch(e){}
-  window.scrollTo(0,0);
+  window.scrollTo(0, 0);
 }
 
-/* Intercept internal clean-path links for pushState navigation */
+/* Intercept internal links: clean-path pushState navigation on the live
+   site, hash navigation in preview. Either way the mobile menu closes
+   (route() also closes it, covering back/forward navigation). */
 document.addEventListener('click', function(e){
   if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   var a = e.target.closest ? e.target.closest('a') : null;
   if(!a || (a.target && a.target !== '_self')) return;
   var href = a.getAttribute('href');
-  if(!href || href.charAt(0) !== '/') return;
+  if(!href) return;
+
+  /* Preview hash route, e.g. #/services or #/order?service=on-page-seo */
+  if(href.indexOf('#/') === 0 || href === '#'){
+    e.preventDefault();
+    closeMenu();
+    var hash = href === '#' ? '#/' : href;
+    if(location.hash === hash) route();
+    else location.hash = hash; /* hashchange routes */
+    return;
+  }
+  if(href.charAt(0) !== '/') return;
   var qIndex = href.indexOf('?');
   var pathname = qIndex > -1 ? href.slice(0, qIndex) : href;
   var search = qIndex > -1 ? href.slice(qIndex) : '';
@@ -1311,18 +1425,29 @@ document.addEventListener('click', function(e){
   } else if(BASE_PATH && (pathname === BASE_PATH || pathname.indexOf(BASE_PATH + '/') === 0)){
     routePath = pathname.slice(BASE_PATH.length) || '/';
   }
-  if(routePath === null || routePath.indexOf('.') > -1) return;
+  if(routePath === null) return;
+  routePath = routePath.replace(/\/index\.html?$/, '').replace(/\/{2,}/g, '/');
+  if(routePath.length > 1) routePath = routePath.replace(/\/$/, '');
+  if(routePath.indexOf('.') > -1) return; /* a real file, let it load */
   e.preventDefault();
-  var target = BASE_PATH + routePath + search;
-  if(target !== location.pathname + location.search){
-    history.pushState(null, '', target);
+  closeMenu();
+  if(ON_KALEEM){
+    var target = '/kaleem' + (routePath === '/' ? '/' : routePath) + search;
+    if(target !== location.pathname + location.search){
+      history.pushState(null, '', target);
+    }
+    route();
+  } else {
+    var hashTarget = '#' + routePath + search;
+    if(location.hash === hashTarget) route();
+    else location.hash = hashTarget;
   }
-  route();
 });
 
 window.addEventListener('popstate', route);
 window.addEventListener('hashchange', function(){
   if(redirectHashLink()) route();
+  else if(!ON_KALEEM) route();
 });
 redirectHashLink();
 route();
