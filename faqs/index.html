@@ -622,7 +622,7 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   </ul>
   <h2>Contact</h2>
   <p>WhatsApp: <a href="https://wa.me/923410011343">+92 3410011343</a>, Email: <a href="mailto:muhammadkaleem22431@gmail.com">muhammadkaleem22431@gmail.com</a>, <a href="https://github.com/Kaleem-SEO">GitHub profile</a>, <a href="https://www.linkedin.com/in/muhammad-kaleem-4302a73a9">LinkedIn</a>, <a href="https://kaleem-seo.github.io/kaleem/Muhammad-Kaleem-SEO-Portfolio.pdf">View Portfolio</a></p>
-  <p><a href="/kaleem/terms">Terms and Conditions</a> · <a href="/kaleem/privacy">Privacy Policy</a></p>
+  <p><a href="/kaleem/terms-and-conditions">Terms and Conditions</a> · <a href="/kaleem/privacy-and-policy">Privacy Policy</a></p>
   <p>Please enable JavaScript to view the full website, services, blog and order form.</p>
 </div>
 </noscript>
@@ -661,8 +661,8 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
     <div>
       <p class="foot-title">Legal</p>
       <div class="footlinks">
-        <a href="/kaleem/terms">Terms and Conditions</a>
-        <a href="/kaleem/privacy">Privacy Policy</a>
+        <a href="/kaleem/terms-and-conditions">Terms and Conditions</a>
+        <a href="/kaleem/privacy-and-policy">Privacy Policy</a>
       </div>
     </div>
   </div>
@@ -1176,7 +1176,7 @@ function pageOrder(params){
       '<button class="btn ghost" type="button" id="copyOrder">Copy order details</button>'+
     '</div>'+
     '<p class="order-status" id="orderStatus" aria-live="polite"></p>'+
-    '<p class="small">No payment happens on this page. Your order goes to WhatsApp <b>+92 3410011343</b> (or email <b>'+EMAIL+'</b>), then I will run a free audit and share your final quote and plan. See the <a href="/kaleem/faqs">SEO FAQs</a>, <a href="/kaleem/terms">Terms and Conditions</a>, and <a href="/kaleem/privacy">Privacy Policy</a>.</p>'+
+    '<p class="small">No payment happens on this page. Your order goes to WhatsApp <b>+92 3410011343</b> (or email <b>'+EMAIL+'</b>), then I will run a free audit and share your final quote and plan. See the <a href="/kaleem/faqs">SEO FAQs</a>, <a href="/kaleem/terms-and-conditions">Terms and Conditions</a>, and <a href="/kaleem/privacy-and-policy">Privacy Policy</a>.</p>'+
   '</form>'+
   '<aside class="panel summary"><h2 style="margin-top:0">Your order</h2><div id="orderSummary"></div>'+
   '<ol class="osteps"><li>Fill out the form, name, website, and service</li><li>Click “Send order on WhatsApp”</li><li>I run a free audit and share your quote and plan</li><li>Once confirmed, work begins, with reporting</li></ol>'+
@@ -1312,7 +1312,7 @@ function legalContact(){
 }
 
 function pageTerms(){
-  setMeta('Terms and Conditions | Muhammad Kaleem SEO Services', 'Read the terms for SEO and social media services by Muhammad Kaleem, including quotes, payment, client responsibilities, third parties, and liability.', '/terms', {keywords:'terms and conditions, Muhammad Kaleem SEO services, SEO service terms', breadcrumb:[['Home','/'],['Terms and Conditions','/terms']]});
+  setMeta('Terms and Conditions | Muhammad Kaleem SEO Services', 'Read the terms for SEO and social media services by Muhammad Kaleem, including quotes, payment, client responsibilities, third parties, and liability.', '/terms-and-conditions', {keywords:'terms and conditions, Muhammad Kaleem SEO services, SEO service terms', breadcrumb:[['Home','/'],['Terms and Conditions','/terms-and-conditions']]});
   app.innerHTML = legalHead('Terms and Conditions','Terms and Conditions',
     'These terms apply when you use this website (kaleem-seo.github.io/kaleem) or order SEO or social media services from Muhammad Kaleem SEO Expert, based in Lahore, Pakistan. By ordering a service, you agree to these terms.')+
   '<div class="prose">'+
@@ -1344,12 +1344,12 @@ function pageTerms(){
   '<h2>8. Changes to these terms</h2>'+
   '<p>These terms may be updated from time to time. The version on this page, with its effective date, is the current one. Changes do not affect an order already confirmed under an earlier version.</p>'+
   legalContact()+
-  '<p>See also the <a href="/kaleem/privacy">Privacy Policy</a>, my <a href="/kaleem/services">SEO services</a>, and the <a href="/kaleem/order">order form</a>.</p>'+
+  '<p>See also the <a href="/kaleem/privacy-and-policy">Privacy Policy</a>, my <a href="/kaleem/services">SEO services</a>, and the <a href="/kaleem/order">order form</a>.</p>'+
   '</div>';
 }
 
 function pagePrivacy(){
-  setMeta('Privacy Policy | Muhammad Kaleem SEO Expert Services', 'Read how Muhammad Kaleem SEO Expert handles contact and order details, Google Analytics cookies, WhatsApp and email messages, third parties, and rights.', '/privacy', {keywords:'privacy policy, Muhammad Kaleem SEO expert, Google Analytics cookies, order details', breadcrumb:[['Home','/'],['Privacy Policy','/privacy']]});
+  setMeta('Privacy Policy | Muhammad Kaleem SEO Expert Services', 'Read how Muhammad Kaleem SEO Expert handles contact and order details, Google Analytics cookies, WhatsApp and email messages, third parties, and rights.', '/privacy-and-policy', {keywords:'privacy policy, Muhammad Kaleem SEO expert, Google Analytics cookies, order details', breadcrumb:[['Home','/'],['Privacy Policy','/privacy-and-policy']]});
   app.innerHTML = legalHead('Privacy Policy','Privacy Policy',
     'This policy explains what information this website (kaleem-seo.github.io/kaleem) collects, why, and the choices you have. The website is run by Muhammad Kaleem SEO Expert, based in Lahore, Pakistan.')+
   '<div class="prose">'+
@@ -1380,7 +1380,7 @@ function pagePrivacy(){
   '<h2>7. Changes to this policy</h2>'+
   '<p>This policy may be updated from time to time. The version on this page, with its effective date, is the current one.</p>'+
   legalContact()+
-  '<p>See also the <a href="/kaleem/terms">Terms and Conditions</a>, my <a href="/kaleem/services">SEO services</a>, and the <a href="/kaleem/order">order form</a>.</p>'+
+  '<p>See also the <a href="/kaleem/terms-and-conditions">Terms and Conditions</a>, my <a href="/kaleem/services">SEO services</a>, and the <a href="/kaleem/order">order form</a>.</p>'+
   '</div>';
 }
 
@@ -1411,10 +1411,10 @@ if(ON_KALEEM){
   BASE_PATH = '/kaleem';
 } else {
   var startPath = location.pathname.replace(/\/index\.html?$/, '');
-  var routeSuffix = startPath.match(/^(.*)\/(services|projects|blog|about|faqs|faq|order|terms|privacy)(\/[^\/]+)?\/?$/);
+  var routeSuffix = startPath.match(/^(.*)\/(services|projects|blog|about|faqs|faq|order|terms-and-conditions|terms|privacy-and-policy|privacy)(\/[^\/]+)?\/?$/);
   BASE_PATH = routeSuffix ? routeSuffix[1] : startPath.replace(/\/$/, '');
 }
-var KNOWN_ROUTES = ['services','projects','blog','about','faqs','order','terms','privacy'];
+var KNOWN_ROUTES = ['services','projects','blog','about','faqs','order','terms-and-conditions','privacy-and-policy'];
 
 function parseRoute(){
   var rawPath, rawSearch = '';
@@ -1441,13 +1441,16 @@ function parseRoute(){
      path (e.g. /some/preview/base/services), route from there. */
   if(parts.length > 1 && KNOWN_ROUTES.indexOf(parts[0].toLowerCase()) === -1){
     for(var i = 1; i < parts.length; i++){
-      if(KNOWN_ROUTES.indexOf(parts[i].toLowerCase()) > -1 || parts[i].toLowerCase() === 'faq'){ parts = parts.slice(i); break; }
+      if(KNOWN_ROUTES.indexOf(parts[i].toLowerCase()) > -1 || ['faq','terms','privacy'].indexOf(parts[i].toLowerCase()) > -1){ parts = parts.slice(i); break; }
     }
   }
   parts = parts.map(function(part){ return part.toLowerCase(); });
-  /* Old /faq URL: canonical route is now /faqs, so map the alias
-     here and normalizeUrl rewrites the address bar to /faqs. */
+  /* Old short URLs: canonical routes are now /faqs,
+     /terms-and-conditions and /privacy-and-policy, so map the
+     aliases here and normalizeUrl rewrites the address bar. */
   if(parts.length === 1 && parts[0] === 'faq') parts[0] = 'faqs';
+  if(parts.length === 1 && parts[0] === 'terms') parts[0] = 'terms-and-conditions';
+  if(parts.length === 1 && parts[0] === 'privacy') parts[0] = 'privacy-and-policy';
   var params = {};
   rawSearch.split('&').forEach(function(pair){
     if(!pair) return;
@@ -1540,8 +1543,8 @@ function route(){
     else if(parts[0] === 'about' && parts.length === 1){ pageAbout(); active = 'about'; }
     else if(parts[0] === 'faqs' && parts.length === 1){ pageFaqs(); active = 'faqs'; }
     else if(parts[0] === 'order' && parts.length === 1){ pageOrder(r.params); active = 'order'; }
-    else if(parts[0] === 'terms' && parts.length === 1){ pageTerms(); active = ''; }
-    else if(parts[0] === 'privacy' && parts.length === 1){ pagePrivacy(); active = ''; }
+    else if(parts[0] === 'terms-and-conditions' && parts.length === 1){ pageTerms(); active = ''; }
+    else if(parts[0] === 'privacy-and-policy' && parts.length === 1){ pagePrivacy(); active = ''; }
     else { pageNotFound(); active = ''; }
   }catch(err){
     /* Never throw, never blank: any routing/render error lands on the
