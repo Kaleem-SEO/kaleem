@@ -422,7 +422,7 @@ section.block{padding:44px 0 6px}
 .contact-rows b{text-align:right;word-break:break-all}
 .skills{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
 
-/* faq */
+/* faqs */
 details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:10px}
 summary{font-weight:700;padding:15px 0;cursor:pointer;min-height:44px;font-family:"Archivo",sans-serif}
 summary h2{display:inline;font-size:1.02rem;font-weight:700}
@@ -569,7 +569,7 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
     <a href="/kaleem/projects" data-route="projects">Projects</a>
     <a href="/kaleem/blog" data-route="blog">Blog</a>
     <a href="/kaleem/about" data-route="about">About</a>
-    <a href="/kaleem/faqs" data-route="faqs">FAQ</a>
+    <a href="/kaleem/faqs" data-route="faqs">FAQs</a>
     <a href="/kaleem/order" data-route="order" class="order-link">Order SEO</a>
   </div>
 </div></nav>
@@ -652,7 +652,7 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
         <a href="mailto:muhammadkaleem22431@gmail.com">muhammadkaleem22431@gmail.com</a>
         <a href="/kaleem/order">Order form</a>
         <a href="/kaleem/blog">SEO Blog</a>
-        <a href="/kaleem/faqs">FAQ</a>
+        <a href="/kaleem/faqs">FAQs</a>
         <a href="https://kaleem-seo.github.io/kaleem/Muhammad-Kaleem-SEO-Portfolio.pdf" target="_blank" rel="noopener">View Portfolio</a>
         <a href="https://github.com/Kaleem-SEO" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/muhammad-kaleem-4302a73a9" target="_blank" rel="noopener">LinkedIn</a>
@@ -1117,12 +1117,12 @@ function pageAbout(){
   '<div class="projects">'+PROJECTS.map(projCard).join('')+'</div></section>'+ ctaBand();
 }
 
-function pageFaq(){
-  setMeta('SEO Services FAQs: Pricing, Results and Free Audits', 'Answers to common SEO questions about pricing, timelines, free website audits, payment, single services, and working with Muhammad Kaleem remotely.', '/faqs', {keywords:'SEO FAQ, SEO pricing, SEO results timeline, free SEO audit, order SEO services', breadcrumb:[['Home','/'],['FAQ','/faqs']],
-    schemaNode:function(cleanUrl){ return {'@type':'FAQPage','@id':cleanUrl+'#faq',
+function pageFaqs(){
+  setMeta('SEO Services FAQs: Pricing, Results and Free Audits', 'Answers to common SEO questions about pricing, timelines, free website audits, payment, single services, and working with Muhammad Kaleem remotely.', '/faqs', {keywords:'SEO FAQs, SEO pricing, SEO results timeline, free SEO audit, order SEO services', breadcrumb:[['Home','/'],['FAQs','/faqs']],
+    schemaNode:function(cleanUrl){ return {'@type':'FAQPage','@id':cleanUrl+'#faqs',
       'mainEntity':FAQS.map(function(f){return {'@type':'Question','name':f[0],
         'acceptedAnswer':{'@type':'Answer','text':f[1]}}})}; }});
-  app.innerHTML = crumb([['Home','/kaleem/'],['FAQ']])+
+  app.innerHTML = crumb([['Home','/kaleem/'],['FAQs']])+
   '<p class="kicker">Questions and Answers</p><h1 style="font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:900">SEO Services FAQs</h1>'+
   '<p class="lead">These SEO FAQs answer the questions people usually ask before ordering SEO services. Have another question? Message me on WhatsApp: <b>+92 3410011343</b>.</p>'+
   '<div style="max-width:50rem">'+FAQS.map(function(f){return '<details><summary><h2>'+esc(f[0])+'</h2></summary><p>'+esc(f[1])+'</p></details>'}).join('')+'</div>'+
@@ -1538,7 +1538,7 @@ function route(){
     else if(parts[0] === 'blog' && parts.length === 2){ pagePost(parts[1]); active = 'blog'; }
     else if(parts[0] === 'blog' && parts.length === 1){ pageBlog(); active = 'blog'; }
     else if(parts[0] === 'about' && parts.length === 1){ pageAbout(); active = 'about'; }
-    else if(parts[0] === 'faqs' && parts.length === 1){ pageFaq(); active = 'faqs'; }
+    else if(parts[0] === 'faqs' && parts.length === 1){ pageFaqs(); active = 'faqs'; }
     else if(parts[0] === 'order' && parts.length === 1){ pageOrder(r.params); active = 'order'; }
     else if(parts[0] === 'terms' && parts.length === 1){ pageTerms(); active = ''; }
     else if(parts[0] === 'privacy' && parts.length === 1){ pagePrivacy(); active = ''; }
