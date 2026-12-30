@@ -81,9 +81,7 @@ gtag('config','G-BRSN5FB61G',{'send_page_view':false});
       var host='';
       try{ host=new URL(resolved||href).hostname.toLowerCase(); }catch(err){}
       var eventName=null;
-      if(lowerHref.indexOf('muhammad-kaleem-seo-portfolio.pdf')>-1||lowerResolved.indexOf('muhammad-kaleem-seo-portfolio.pdf')>-1){
-        eventName='portfolio_click';
-      }else if(host==='wa.me'||host==='whatsapp.com'||host.slice(-13)==='.whatsapp.com'){
+      if(host==='wa.me'||host==='whatsapp.com'||host.slice(-13)==='.whatsapp.com'){
         eventName='whatsapp_click';
       }else if(lowerHref.indexOf('mailto:')===0){
         eventName='email_click';
@@ -287,8 +285,6 @@ nav .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bott
 .btn.wa{background:var(--wa);color:#0b1f3a}
 .btn.wa:hover{background:var(--gold);color:#0b1f3a}
 .btn.navy{background:var(--navy);color:#fff;border:1px solid var(--line)}
-.btn.portfolio{background:var(--surface);color:var(--ink);border:1.5px solid var(--gold)}
-.btn.portfolio:hover{background:var(--accent-soft);color:var(--ink)}
 .btn.linkedin{background:var(--navy);color:#fff}
 .btn.linkedin:hover{background:var(--navy2);color:var(--gold-bright)}
 
@@ -621,7 +617,7 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
     <li><a href="https://detral.com">detral.com</a></li>
   </ul>
   <h2>Contact</h2>
-  <p>WhatsApp: <a href="https://wa.me/923410011343">+92 3410011343</a>, Email: <a href="mailto:muhammadkaleem22431@gmail.com">muhammadkaleem22431@gmail.com</a>, <a href="https://github.com/Kaleem-SEO">GitHub profile</a>, <a href="https://www.linkedin.com/in/muhammad-kaleem-4302a73a9">LinkedIn</a>, <a href="https://kaleem-seo.github.io/kaleem/Muhammad-Kaleem-SEO-Portfolio.pdf">View Portfolio</a></p>
+  <p>WhatsApp: <a href="https://wa.me/923410011343">+92 3410011343</a>, Email: <a href="mailto:muhammadkaleem22431@gmail.com">muhammadkaleem22431@gmail.com</a>, <a href="https://github.com/Kaleem-SEO">GitHub profile</a>, <a href="https://www.linkedin.com/in/muhammad-kaleem-4302a73a9">LinkedIn</a></p>
   <p><a href="/kaleem/terms-and-conditions">Terms and Conditions</a> · <a href="/kaleem/privacy-and-policy">Privacy Policy</a></p>
   <p>Please enable JavaScript to view the full website, services, blog and order form.</p>
 </div>
@@ -653,7 +649,6 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
         <a href="/kaleem/order">Order form</a>
         <a href="/kaleem/blog">SEO Blog</a>
         <a href="/kaleem/faqs">FAQs</a>
-        <a href="https://kaleem-seo.github.io/kaleem/Muhammad-Kaleem-SEO-Portfolio.pdf" target="_blank" rel="noopener">View Portfolio</a>
         <a href="https://github.com/Kaleem-SEO" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/muhammad-kaleem-4302a73a9" target="_blank" rel="noopener">LinkedIn</a>
       </div>
@@ -680,7 +675,6 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 <script>
 var WHATSAPP = '923410011343';
 var EMAIL = 'muhammadkaleem22431@gmail.com';
-var PORTFOLIO_URL = 'https://kaleem-seo.github.io/kaleem/Muhammad-Kaleem-SEO-Portfolio.pdf';
 var LINKEDIN_URL = 'https://www.linkedin.com/in/muhammad-kaleem-4302a73a9';
 
 var ICONS = {
@@ -958,7 +952,7 @@ function pageHome(){
       '<li>'+ICONS.check+' A clear report for all work, what was done, where links were placed, and where rankings moved</li>'+
       '<li>'+ICONS.check+' Free basic audit, understand the problem first, then order</li>'+
     '</ul>'+
-    '<p style="margin:16px 0 0"><a class="btn" href="/kaleem/order">Order SEO Services</a><a class="btn portfolio" href="'+PORTFOLIO_URL+'" target="_blank" rel="noopener">View Portfolio</a><a class="btn ghost" href="/kaleem/services">View Services</a></p>'+
+    '<p style="margin:16px 0 0"><a class="btn" href="/kaleem/order">Order SEO Services</a><a class="btn ghost" href="/kaleem/services">View Services</a></p>'+
     '<p class="hero-meta">Talk to me directly on <b>WhatsApp +92 3410011343</b> or email <b>muhammadkaleem22431@gmail.com</b></p>'+
   '</div>'+
   '<div class="serp" aria-label="Example Google search result showing a website ranking first">'+
@@ -1003,7 +997,7 @@ function pageHome(){
   '<p>These are my key projects, click any card to view the live website.</p></div>'+
   '<a class="more" href="/kaleem/projects">View the projects page</a></div>'+
   '<div class="projects">'+PROJECTS.map(projCard).join('')+'</div>'+
-  '<p style="margin:18px 0 0"><a class="btn portfolio" href="'+PORTFOLIO_URL+'" target="_blank" rel="noopener">View Portfolio</a><a class="btn linkedin" href="'+LINKEDIN_URL+'" target="_blank" rel="noopener">LinkedIn</a></p></section>'+
+  '<p style="margin:18px 0 0"><a class="btn linkedin" href="'+LINKEDIN_URL+'" target="_blank" rel="noopener">LinkedIn</a></p></section>'+
 
   '<section class="block"><div class="sec-head"><div><p class="kicker">Packages</p><h2>Choose the package that fits your needs</h2>'+
   '<p>Your exact price is quoted after I review your website, free audit first, then a final quote. No hidden charges.</p></div></div>'+
@@ -1043,11 +1037,11 @@ function pageServices(){
 }
 
 function pageProjects(){
-  setMeta('SEO Projects & Portfolio | Muhammad Kaleem, SEO Expert', 'See SEO projects by Muhammad Kaleem for exam prep, truck repair, and business websites, covering on-page, technical, local SEO, and link building work.', '/projects', {keywords:'SEO projects, SEO portfolio, Muhammad Kaleem SEO expert, on-page SEO, technical SEO, local SEO', schemaType:'CollectionPage', breadcrumb:[['Home','/'],['Projects','/projects']], schemaNode:itemListSchema(PROJECTS.map(function(p){return [p.name,p.url,'WebSite']}))});
+  setMeta('SEO Projects | Muhammad Kaleem, SEO Expert', 'See SEO projects by Muhammad Kaleem for exam prep, truck repair, and business websites, covering on-page, technical, local SEO, and link building work.', '/projects', {keywords:'SEO projects, Muhammad Kaleem SEO expert, on-page SEO, technical SEO, local SEO', schemaType:'CollectionPage', breadcrumb:[['Home','/'],['Projects','/projects']], schemaNode:itemListSchema(PROJECTS.map(function(p){return [p.name,p.url,'WebSite']}))});
   app.innerHTML = crumb([['Home','/kaleem/'],['Projects']])+
-  '<p class="kicker">Portfolio</p><h1 style="font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:900">SEO Projects and Portfolio</h1>'+
-  '<p class="lead">These SEO projects show the on-page, technical, local SEO, and link building work I have done on live websites. Click any card to open the live website, or open my full portfolio PDF for the complete details.</p>'+
-  '<p style="margin:0 0 20px"><a class="btn portfolio" href="'+PORTFOLIO_URL+'" target="_blank" rel="noopener">View Portfolio</a><a class="btn linkedin" href="'+LINKEDIN_URL+'" target="_blank" rel="noopener">LinkedIn</a></p>'+
+  '<p class="kicker">Projects</p><h1 style="font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:900">SEO Projects</h1>'+
+  '<p class="lead">These SEO projects show the on-page, technical, local SEO, and link building work I have done on live websites. Click any card to open the live website.</p>'+
+  '<p style="margin:0 0 20px"><a class="btn linkedin" href="'+LINKEDIN_URL+'" target="_blank" rel="noopener">LinkedIn</a></p>'+
   '<div class="projects">'+PROJECTS.map(function(p){return projCard(p,'h2')}).join('')+'</div>'+
   '<section class="block"><div class="two">'+
     '<div class="panel"><h2>Your website could be next</h2><p>I have experience across different niches, exam prep, auto repair, and business websites. Whatever your niche, the free audit will show you the ranking plan for your website.</p><a class="btn" href="/kaleem/order">Start Your Project</a></div>'+
@@ -1106,12 +1100,11 @@ function pageAbout(){
       '<a href="https://wa.me/'+WHATSAPP+'" target="_blank" rel="noopener"><span>WhatsApp</span><b>+92 3410011343</b></a>'+
       '<a href="mailto:'+EMAIL+'"><span>Email</span><b>'+EMAIL+'</b></a>'+
       '<a href="'+LINKEDIN_URL+'" target="_blank" rel="noopener"><span>LinkedIn</span><b>muhammad-kaleem-4302a73a9</b></a>'+
-      '<a href="'+PORTFOLIO_URL+'" target="_blank" rel="noopener"><span>Portfolio</span><b>View Portfolio (PDF)</b></a>'+
       '<div><span>Location</span><b>Johar Town, Lahore, Pakistan</b></div>'+
       '<div><span>Working style</span><b>Remote, worldwide clients</b></div>'+
       '<div><span>Education</span><b>MS, Bahauddin Zakariya University, Multan</b></div>'+
     '</div>'+
-    '<p style="margin-top:18px"><a class="btn wa" href="https://wa.me/'+WHATSAPP+'" target="_blank" rel="noopener">Message on WhatsApp</a><a class="btn portfolio" href="'+PORTFOLIO_URL+'" target="_blank" rel="noopener">View Portfolio</a><a class="btn linkedin" href="'+LINKEDIN_URL+'" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost" href="/kaleem/order">Order Form</a></p></div>'+
+    '<p style="margin-top:18px"><a class="btn wa" href="https://wa.me/'+WHATSAPP+'" target="_blank" rel="noopener">Message on WhatsApp</a><a class="btn linkedin" href="'+LINKEDIN_URL+'" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost" href="/kaleem/order">Order Form</a></p></div>'+
   '</div>'+
   '<section class="block"><div class="sec-head"><div><h2>Key projects</h2></div><a class="more" href="/kaleem/projects">View the projects page</a></div>'+
   '<div class="projects">'+PROJECTS.map(projCard).join('')+'</div></section>'+ ctaBand();
@@ -1363,7 +1356,7 @@ function pagePrivacy(){
   '</ul>'+
   '<p>I do not sell your personal information, and I do not use it for unrelated marketing.</p>'+
   '<h2>3. Google Analytics, cookies, and events</h2>'+
-  '<p>This website uses Google Analytics 4 to understand how visitors use the site, for example which pages are viewed, the type of device and browser, and the country visitors come from. Google Analytics sets cookies (such as <i>_ga</i>) to recognize returning visits. The site also records simple events, such as clicks on WhatsApp, email, portfolio, LinkedIn, and GitHub links, and order form submissions by method, service, and package only.</p>'+
+  '<p>This website uses Google Analytics 4 to understand how visitors use the site, for example which pages are viewed, the type of device and browser, and the country visitors come from. Google Analytics sets cookies (such as <i>_ga</i>) to recognize returning visits. The site also records simple events, such as clicks on WhatsApp, email, LinkedIn, and GitHub links, and order form submissions by method, service, and package only.</p>'+
   '<p>No personal form data is sent to Google Analytics: your name, contact details, website link, and notes are never included in analytics events, and link addresses are stripped of any prefilled message text before they are reported.</p>'+
   '<p>You can block or delete cookies in your browser settings, or use a browser add-on that blocks Google Analytics. The website works normally either way.</p>'+
   '<h2>4. Third parties</h2>'+
