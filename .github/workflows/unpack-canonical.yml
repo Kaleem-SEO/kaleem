@@ -1,0 +1,21 @@
+name: Unpack canonical fix
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace HTML files and remove temp files
+        run: |
+          unzip -o canonical-fix.zip
+          rm canonical-fix.zip .github/workflows/unpack-canonical.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Publish canonical, title and description fix for 16 pages"
+          git push
