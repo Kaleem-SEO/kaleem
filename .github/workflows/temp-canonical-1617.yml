@@ -1,0 +1,33 @@
+name: Temp canonical fix 1617
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish canonical fix
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eux
+          gh release download temp-canonical-20270102-1617 --pattern canonical-fix.zip
+          mkdir -p /tmp/pkg
+          unzip -o canonical-fix.zip -d /tmp/pkg
+          find /tmp/pkg -type f | sort
+          SRC=/tmp/pkg
+          test -f "$SRC/index.html" || SRC=$(find /tmp/pkg -mindepth 1 -maxdepth 1 -type d | head -n 1)
+          test -f "$SRC/index.html"
+          test -f "$SRC/sitemap.xml"
+          echo "HTML count: $(find "$SRC" -name '*.html' | wc -l)"
+          cp -a "$SRC"/. .
+          rm -f canonical-fix.zip .github/workflows/temp-canonical-1617.yml
+          grep -RoiE 'worldwide|USA|United States' --include='*.html' . | sort | uniq -c | head -n 50 || true
+          git status --porcelain
+          git config user.name "Kaleem-SEO"
+          git config user.email "muhammadkaleem22431@gmail.com"
+          git add -A
+          git commit -m "Publish canonical fix" || echo "No changes to commit"
+          git push
+          gh release delete temp-canonical-20270102-1617 --yes --cleanup-tag
