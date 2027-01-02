@@ -1,0 +1,50 @@
+name: Publish canonical fix
+on:
+  push:
+    paths:
+      - ".github/workflows/publish-canonical-fix.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack canonical-fix.zip at same paths and remove temp files
+        run: |
+          python3 - <<'PY'
+          import zipfile, pathlib, sys
+          zpath = pathlib.Path('canonical-fix.zip')
+          assert zpath.is_file(), 'canonical-fix.zip missing'
+          known = {'about','blog','faqs','order','privacy-and-policy','projects','services','terms-and-conditions','assets','images','img','css','js','.github'}
+          with zipfile.ZipFile(zpath) as z:
+              names = [n for n in z.namelist() if not n.endswith('/') and '__MACOSX' not in n and not n.endswith('.DS_Store')]
+              print('ZIP FILES (%d):' % len(names))
+              for n in names: print(' ', n)
+              assert names, 'zip is empty'
+              prefix = ''
+              roots = [n for n in names if n.count('/') <= 1 and n.rsplit('/',1)[-1] in ('sitemap.xml','index.html')]
+              deep = [n for n in roots if '/' in n]
+              if deep and not any('/' not in n for n in roots):
+                  prefix = deep[0].split('/')[0] + '/'
+              elif all('/' in n for n in names):
+                  first = {n.split('/')[0] for n in names}
+                  if len(first) == 1 and list(first)[0] not in known:
+                      prefix = list(first)[0] + '/'
+              print('STRIP PREFIX:', repr(prefix))
+              for n in names:
+                  rel = n[len(prefix):] if prefix and n.startswith(prefix) else n
+                  parts = pathlib.PurePosixPath(rel).parts
+                  assert rel and '..' not in parts and not rel.startswith('/'), rel
+                  assert parts[0] != '.github' and rel != 'canonical-fix.zip', rel
+                  dest = pathlib.Path(rel)
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  dest.write_bytes(z.read(n))
+                  print('WROTE', rel)
+          PY
+          git rm -q canonical-fix.zip .github/workflows/publish-canonical-fix.yml
+          git add -A
+          git status --short
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish canonical-fix.zip at same paths (blog images, footer, internal links); remove temp files'
+          git push
