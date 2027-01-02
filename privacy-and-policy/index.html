@@ -313,11 +313,11 @@ nav .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bott
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;max-width:1180px;margin:0 auto;padding:64px 18px 8px}
 @media(max-width:920px){.hero-grid{grid-template-columns:1fr}}
 .hero .kicker{color:var(--gold-bright)}
-.hero h1{font-size:clamp(2.5rem,6.4vw,4.3rem);font-weight:900;margin-bottom:16px;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.hero h1{font-size:clamp(2.05rem,5.1vw,3.45rem);font-weight:900;margin-bottom:14px;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
 .hero h1 em{font-style:normal;color:var(--gold-bright)}
-.hero .lead{color:#d9e5f3}
+.hero .lead{color:#d9e5f3;font-size:1rem}
 .hero .lead b{color:#fff}
-.hero-points{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:9px;color:#eef4fc}
+.hero-points{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px;color:#eef4fc;font-size:.95rem}
 .hero-points li{display:flex;gap:10px;align-items:flex-start;font-weight:600}
 .hero-points svg{flex:none;margin-top:3px;color:var(--gold-bright)}
 .hero .btn{background:var(--gold-bright);color:#0b1f3a}
@@ -535,8 +535,9 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .lead{font-size:1rem;margin-bottom:16px}
   .page h1{font-size:clamp(1.95rem,8.6vw,2.6rem) !important}
   .hero-grid{gap:24px}
-  .hero h1{margin-bottom:13px}
-  .hero-points{font-size:.96rem}
+  .hero h1{font-size:clamp(1.68rem,7.3vw,2.15rem) !important;margin-bottom:11px}
+  .hero .lead{font-size:.95rem}
+  .hero-points{font-size:.92rem}
   .hero-meta{font-size:.9rem}
   .hero-meta b{overflow-wrap:anywhere}
   .btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:52px;margin:8px 0;padding:14px 18px}
@@ -595,6 +596,88 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 }
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* one-screen home hero: the whole hero (text, SERP card and stats) fits
+   the viewport under the sticky nav on desktop and mobile, no scroll
+   needed to see it. Bottom padding leaves room for the floating
+   WhatsApp button so it never covers the stats. */
+.hero{display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - 95px)}
+.hero-grid{width:100%;padding:28px 18px 0;gap:28px}
+.hero .kicker{margin-bottom:7px}
+.hero h1{font-size:clamp(1.9rem,3.6vw,2.75rem);margin-bottom:10px}
+.hero .lead{font-size:.96rem;line-height:1.5;margin-bottom:12px}
+.hero-points{gap:5px;font-size:.9rem;line-height:1.4;margin-bottom:2px}
+.hero-points svg{width:16px;height:16px;margin-top:2px}
+.hero-cta{margin-top:12px !important}
+.hero .btn{padding:11px 20px;margin:4px 8px 4px 0}
+.hero-meta{margin-top:10px;font-size:.88rem}
+.hero .social-wrap{margin-top:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero .social-wrap .social-label{margin:0}
+.hero .social-icons a{width:38px;height:38px}
+.hero .serp-body{padding:14px}
+.hero .serp-search{padding:8px 14px;margin-bottom:10px}
+.hero .serp-result{padding:10px 12px;margin-bottom:8px}
+.hero .serp-result .ttl{font-size:.97rem}
+.hero .serp-result .desc{font-size:.83rem;line-height:1.45}
+.hero .serp-chart{padding:10px 16px 12px}
+.hero .serp-chart svg{height:58px}
+.hero .stats{width:100%;margin-top:18px;padding:0 18px 64px;gap:10px}
+.hero .stat{padding:12px 16px}
+.hero .stat b{font-size:1.4rem}
+.hero .stat span.lbl{font-size:.82rem;line-height:1.35;display:block}
+@media(min-width:721px) and (max-width:920px){
+  .hero-grid{grid-template-columns:1fr 1fr;gap:20px}
+  .hero h1{font-size:1.95rem}
+}
+@media(min-width:721px) and (max-height:820px){
+  .hero-grid{padding-top:16px}
+  .hero h1{font-size:2.1rem;margin-bottom:8px}
+  .hero .lead{margin-bottom:9px}
+  .hero-points{font-size:.86rem}
+  .hero-meta{margin-top:7px}
+  .hero .social-wrap{margin-top:7px}
+  .hero .social-icons a{width:34px;height:34px}
+  .hero .serp-chart svg{height:40px}
+  .hero .stats{margin-top:12px;padding-bottom:60px}
+  .hero .stat{padding:9px 14px}
+}
+@media(max-width:720px){
+  .hero{min-height:calc(100svh - 68px)}
+  .hero-grid{padding:12px 16px 0;gap:12px}
+  .hero .kicker{font-size:min(.64rem,2.9vw);letter-spacing:.05em;margin-bottom:5px;white-space:nowrap}
+  .hero h1{font-size:1.38rem !important;line-height:1.13;margin-bottom:7px}
+  .hero .lead{font-size:.85rem;line-height:1.42;margin-bottom:8px}
+  .hero-points{font-size:.82rem;gap:3px;line-height:1.32}
+  .hero-cta{display:flex;gap:8px;margin-top:9px !important}
+  .hero .btn{flex:1;width:auto;min-height:44px;padding:9px 8px;margin:0;font-size:.9rem}
+  .hero-meta{margin-top:8px;font-size:.78rem;line-height:1.4}
+  .hero .social-wrap{margin-top:7px;gap:10px}
+  .hero .social-wrap .social-label{display:none}
+  .hero .social-icons{gap:8px}
+  .hero .social-icons a{width:32px;height:32px}
+  /* compact SERP on phones: the top result only, so it fits the screen */
+  .hero .serp-bar,.hero .serp-search,.hero .serp-chart,.hero .serp-result:not(.top){display:none}
+  .hero .serp-body{padding:10px}
+  .hero .serp-result{margin:0;padding:9px 12px}
+  .hero .serp-result .ttl{font-size:.94rem}
+  .hero .serp-result .desc{font-size:.79rem;line-height:1.4}
+  .hero .stats{grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px;padding:0 16px 70px}
+  .hero .stat{padding:8px;border-radius:12px}
+  .hero .stat b{font-size:1.05rem}
+  .hero .stat span.lbl{font-size:.64rem;line-height:1.28}
+}
+@media(max-width:420px){
+  .hero{min-height:calc(100svh - 64px)}
+}
+/* short phones: drop the SERP card so text, buttons and stats still fit */
+@media(max-width:720px) and (max-height:740px){
+  .hero .serp{display:none}
+  .hero-grid{gap:10px;padding-top:12px}
+  .hero h1{font-size:1.32rem !important}
+  .hero .lead{font-size:.85rem;margin-bottom:8px}
+  .hero-points{font-size:.81rem}
+  .hero .stats{padding-bottom:70px}
+}
 </style>
 </head>
 <body>
@@ -1083,28 +1166,28 @@ function pageHome(){
   '<div class="hero"><div class="hero-grid"><div>'+
     '<p class="kicker">Muhammad Kaleem · SEO and Social Media Expert</p>'+
     '<h1>SEO Expert in Lahore, Pakistan | <em>SEO Services for USA Businesses</em></h1>'+
-    '<p class="lead">Hello, I am <b>Muhammad Kaleem SEO Expert</b>. I help businesses in the USA and worldwide grow their Google rankings, organic traffic, and sales through on page, off page, and technical SEO, link building, and guest posting.</p>'+
+    '<p class="lead">I am <b>Muhammad Kaleem, an SEO Expert</b>. I help USA and worldwide businesses grow Google rankings, traffic and sales through on page, technical and off page SEO, link building and guest posting.</p>'+
     '<ul class="hero-points">'+
-      '<li>'+ICONS.check+' Improve your website\'s Google visibility with on page, technical and off page SEO</li>'+
-      '<li>'+ICONS.check+' Build long-term organic traffic, not short-term tricks</li>'+
+      '<li>'+ICONS.check+' Better visibility on Google search</li>'+
+      '<li>'+ICONS.check+' Long-term organic traffic, not short-term tricks</li>'+
       '<li>'+ICONS.check+' White-hat SEO following Google guidelines</li>'+
-      '<li>'+ICONS.check+' A clear report for all work, what was done, where links were placed, and how visibility changed</li>'+
-      '<li>'+ICONS.check+' Free basic audit, understand the problem first, then order</li>'+
+      '<li>'+ICONS.check+' A clear report for every link and change</li>'+
+      '<li>'+ICONS.check+' Free basic audit before you order</li>'+
     '</ul>'+
-    '<p style="margin:16px 0 0"><a class="btn" href="/kaleem/order">Order SEO Services</a><a class="btn ghost" href="/kaleem/services">View Services</a></p>'+
-    '<p class="hero-meta">Talk to me directly on <b>WhatsApp +92 3410011343</b> or email <b>muhammadkaleem22431@gmail.com</b></p>'+
+    '<p class="hero-cta" style="margin:16px 0 0"><a class="btn" href="/kaleem/order">Order SEO Services</a><a class="btn ghost" href="/kaleem/services">View Services</a></p>'+
+    '<p class="hero-meta">WhatsApp <b>+92 3410011343</b> · Email <b>muhammadkaleem22431@gmail.com</b></p>'+
     socialIcons('Follow me on social media')+
   '</div>'+
   '<div class="serp" aria-label="Illustrative example of a website appearing in Google search results">'+
     '<div class="serp-bar"><i></i><i></i><i></i><span>google.com/search</span></div>'+
     '<div class="serp-body">'+
       '<div class="serp-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> seo services in the USA</div>'+
-      '<div class="serp-result top"><span class="rank-badge">YOUR SITE</span><div class="url">yourwebsite.com</div><div class="ttl">Your Website, Easier to Find on Google</div><p class="desc">With the right on page SEO, quality backlinks, and technical fixes, your website can show up where customers are searching.</p></div>'+
+      '<div class="serp-result top"><span class="rank-badge">YOUR SITE</span><div class="url">yourwebsite.com</div><div class="ttl">Your Website, Easier to Find on Google</div><p class="desc">Quality on page SEO, backlinks and technical fixes help customers find you where they search.</p></div>'+
       '<div class="serp-result"><span class="rank-badge grey">COMPETITOR</span><div class="url">competitorwebsite.com</div><div class="ttl">Competitor Website</div><p class="desc">Websites that skip SEO are harder for customers to find.</p></div>'+
       '<div class="serp-result"><span class="rank-badge grey">COMPETITOR</span><div class="url">anotherwebsite.com</div><div class="ttl">Another Website</div><p class="desc">Clear, relevant pages earn more clicks from searchers.</p></div>'+
     '</div>'+
     '<div class="serp-chart"><p>Organic traffic growth over time (illustrative)</p>'+
-    '<svg viewBox="0 0 520 130" role="img" aria-label="Line chart showing organic traffic growing over time">'+
+    '<svg viewBox="0 0 520 130" preserveAspectRatio="none" role="img" aria-label="Line chart showing organic traffic growing over time">'+
       '<defs><linearGradient id="gfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9920e" stop-opacity=".32"/><stop offset="1" stop-color="#c9920e" stop-opacity="0"/></linearGradient></defs>'+
       '<path d="M8 112 L90 104 L170 92 L250 74 L330 56 L410 34 L512 14 L512 126 L8 126 Z" fill="url(#gfill)"/>'+
       '<path d="M8 112 L90 104 L170 92 L250 74 L330 56 L410 34 L512 14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>'+
@@ -1112,10 +1195,10 @@ function pageHome(){
     '</svg></div>'+
   '</div></div>'+
   '<div class="stats">'+
-    '<div class="stat"><b>8<span>+</span></b><span class="lbl">SEO and social media services</span></div>'+
-    '<div class="stat"><b>5</b><span class="lbl">Live projects, pass4future, Study4exam, Truckrepairspecialist, Detral, Star Desert Adventure</span></div>'+
-    '<div class="stat"><b>100<span>%</span></b><span class="lbl">White hat work, with a report for every link</span></div>'+
-    '<div class="stat"><b>Free</b><span class="lbl">Basic SEO audit on WhatsApp</span></div>'+
+    '<div class="stat"><b>8<span>+</span></b><span class="lbl">SEO and social services</span></div>'+
+    '<div class="stat"><b>5</b><span class="lbl">Live projects</span></div>'+
+    '<div class="stat"><b>100<span>%</span></b><span class="lbl">White hat, reported links</span></div>'+
+    '<div class="stat"><b>Free</b><span class="lbl">SEO audit on WhatsApp</span></div>'+
   '</div></div>'+
 
   '<section class="block"><div class="sec-head"><div><p class="kicker">My Services</p><h2>Every SEO service you need, all in one place</h2>'+
