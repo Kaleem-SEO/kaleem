@@ -1,0 +1,21 @@
+name: Publish canonical fix
+on:
+  push:
+    paths:
+      - 'canonical-fix.zip'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish zip at same paths and remove temp zip
+        run: |
+          unzip -o canonical-fix.zip -d .
+          rm -f canonical-fix.zip
+          git config user.name "Kaleem-SEO"
+          git config user.email "muhammadkaleem22431@gmail.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Publish canonical-fix.zip at same paths, remove temp zip"
+          git push
