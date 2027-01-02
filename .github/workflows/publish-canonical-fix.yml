@@ -1,0 +1,39 @@
+name: Publish canonical fix
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract canonical fix and clean temporary files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: temp-canonical-fix-20270102-1503
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/site-extract
+          gh release download "$TAG" --pattern canonical-fix.zip --dir /tmp/site-extract
+          unzip -q /tmp/site-extract/canonical-fix.zip -d /tmp/site-extract/files
+          if [ -f /tmp/site-extract/files/index.html ]; then
+            SRC=/tmp/site-extract/files
+          else
+            SRC=$(find /tmp/site-extract/files -mindepth 2 -maxdepth 2 -name index.html -print -quit | xargs -r dirname)
+          fi
+          test -n "$SRC"
+          test -f "$SRC/index.html"
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='canonical-fix.zip' --exclude='mobile-preview-temp.html' --exclude='preview-temp.html' "$SRC"/ ./
+          rm -f canonical-fix.zip mobile-preview-temp.html preview-temp.html
+          rm -f .github/workflows/publish-canonical-fix.yml .github/workflows/publish-temp.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to publish"
+          else
+            git commit -m "Publish canonical fix"
+            git push
+          fi
+          gh release delete "$TAG" --yes --cleanup-tag
