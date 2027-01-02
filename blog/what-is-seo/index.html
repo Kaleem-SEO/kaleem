@@ -1162,7 +1162,7 @@ function crumb(parts){return '<nav class="crumb" aria-label="Breadcrumb">'+parts
 function svcCard(s,i){
   return '<article class="svc"><div class="num">SERVICE 0'+(i+1)+'</div><div class="icon">'+ICONS[s.icon]+'</div>'+
   '<h3>'+s.name+'</h3><p>'+s.desc+'</p><ul>'+s.items.slice(0,4).map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+
-  '<a class="svc-link" href="/kaleem/order?service='+s.id+'">Order '+s.name+'</a></article>';
+  '<a class="svc-link" href="/kaleem/order?service='+s.id+'">Order '+s.name+'&nbsp;→</a></article>';
 }
 function projCard(p, level){
   var h = (level==='h2'||level==='h3') ? level : 'h3';
@@ -1172,7 +1172,7 @@ function projCard(p, level){
 function postCard(p, level){
   var h = (level==='h2'||level==='h3') ? level : 'h3';
   return '<a class="article" href="/kaleem/blog/'+p.slug+'">'+(p.image?'<img class="thumb" src="'+p.image+'" alt="'+esc(p.imageAlt||p.title)+'" width="1200" height="630" loading="lazy">':'')+'<div class="meta"><span class="tag gold">'+p.cat+'</span><span>'+p.date+'</span><span>'+p.read+'</span></div>'+
-  '<'+h+'>'+esc(p.title)+'</'+h+'><p>'+p.excerpt+'</p><span class="read">Read the full article</span></a>';
+  '<'+h+'>'+esc(p.title)+'</'+h+'><p>'+p.excerpt+'</p><span class="read">Read the full article&nbsp;→</span></a>';
 }
 function ctaBand(){
   return '<section class="block"><div class="cta"><p class="kicker">Free SEO Audit</p>'+
@@ -1285,7 +1285,7 @@ function pageServices(){
     '<h2>'+s.name+'</h2><p>'+s.desc+'</p>'+
     '<p><b>Who it is for:</b> '+s.who+'</p>'+
     '<p style="margin-bottom:8px"><b>What you receive:</b></p><ul>'+s.items.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+
-    '<p style="margin:auto 0 0"><a class="btn" href="/kaleem/order?service='+s.id+'">Order '+s.name+'</a>'+
+    '<p style="margin:auto 0 0"><a class="btn" href="/kaleem/order?service='+s.id+'">Order '+s.name+'&nbsp;→</a>'+
     '<a class="btn ghost" href="https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Hello Muhammad Kaleem, I have a question about your '+s.name+' service. My website: ')+'" target="_blank" rel="noopener">Ask on WhatsApp</a></p></article>';
   }).join('')+'</div>'+
   '<style>@media(max-width:700px){#svcGrid{grid-template-columns:1fr !important}}</style>'+
