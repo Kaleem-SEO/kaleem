@@ -1,0 +1,48 @@
+name: temp-canonical-fix
+on:
+  push:
+    paths:
+      - ".github/workflows/temp-canonical-fix.yml"
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Publish canonical fix
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/canonical-fix
+          gh release download temp-canonical-fix-20270102-1725 --pattern canonical-fix.zip --dir /tmp
+          unzip -o /tmp/canonical-fix.zip -d /tmp/canonical-fix
+          echo "Archive contents:"
+          find /tmp/canonical-fix -type f | sort
+          SRC=/tmp/canonical-fix
+          if [ ! -f "$SRC/sitemap.xml" ]; then
+            FOUND=$(find /tmp/canonical-fix -name sitemap.xml -print -quit)
+            SRC=$(dirname "$FOUND")
+          fi
+          echo "Source root: $SRC"
+          COUNT=$(find "$SRC" -name "*.html" -type f | wc -l)
+          echo "HTML count: $COUNT"
+          test -f "$SRC/sitemap.xml"
+          test "$COUNT" -eq 17
+          cd "$SRC"
+          find . -type f \( -name "*.html" -o -name "sitemap.xml" \) -print0 | while IFS= read -r -d '' f; do
+            rel="${f#./}"
+            mkdir -p "$GITHUB_WORKSPACE/$(dirname "$rel")"
+            cp "$f" "$GITHUB_WORKSPACE/$rel"
+          done
+          cd "$GITHUB_WORKSPACE"
+          rm -f .github/workflows/temp-canonical-fix.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Publish canonical fix"
+          git push origin HEAD:main
