@@ -1,0 +1,43 @@
+name: Temp canonical fix
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish canonical fix
+        run: |
+          set -euo pipefail
+          gh release download temp-canonical-fix-20270102-1640 --pattern canonical-fix.zip --dir /tmp/dl
+          mkdir -p /tmp/fix
+          unzip -q /tmp/dl/canonical-fix.zip -d /tmp/fix
+          echo "ZIP CONTENTS:"
+          find /tmp/fix -type f | sort
+          root=/tmp/fix
+          if [ -z "$(find "$root" -maxdepth 1 -name '*.html' -print -quit)" ]; then
+            dirs=$(find "$root" -mindepth 1 -maxdepth 1 -type d | wc -l)
+            files=$(find "$root" -mindepth 1 -maxdepth 1 -type f | wc -l)
+            if [ "$dirs" -eq 1 ] && [ "$files" -eq 0 ]; then root=$(find "$root" -mindepth 1 -maxdepth 1 -type d); fi
+          fi
+          echo "ROOT=$root"
+          html=$(find "$root" -type f -name '*.html' | wc -l)
+          sm=$(find "$root" -type f -name 'sitemap.xml' | wc -l)
+          echo "HTML=$html SITEMAP=$sm"
+          grep -R -n "Order.*→\|Read article.*→" --include='*.html' "$root" | head -n 100 || true
+          test "$html" -eq 17
+          test "$sm" -eq 1
+          cd "$root"
+          find . -type f \( -name '*.html' -o -name 'sitemap.xml' \) -print0 | while IFS= read -r -d '' f; do mkdir -p "$GITHUB_WORKSPACE/$(dirname "$f")"; cp "$f" "$GITHUB_WORKSPACE/$f"; done
+          cd "$GITHUB_WORKSPACE"
+          rm -f .github/workflows/temp-canonical-fix.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git diff --cached --stat
+          git commit -m "Publish canonical fix"
+          git push
