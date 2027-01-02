@@ -644,6 +644,7 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
     <li><a href="https://study4exam.com">study4exam.com</a></li>
     <li><a href="https://truckrepairspecialist.com">truckrepairspecialist.com</a></li>
     <li><a href="https://detral.com">detral.com</a></li>
+    <li><a href="https://www.stardesertadventure.com/">stardesertadventure.com</a></li>
   </ul>
   <h2>Contact</h2>
   <p>WhatsApp: <a href="https://wa.me/923410011343">+92 3410011343</a>, Email: <a href="mailto:muhammadkaleem22431@gmail.com">muhammadkaleem22431@gmail.com</a>, <a href="https://www.facebook.com/profile.php?id=61598272229876">Facebook Page</a>, <a href="https://github.com/Kaleem-SEO">GitHub profile</a>, <a href="https://www.linkedin.com/in/muhammad-kaleem-4302a73a9">LinkedIn</a></p>
@@ -770,7 +771,10 @@ var PROJECTS = [
    tags:['Local SEO','Service Pages','Technical SEO']},
   {domain:'detral.com', url:'https://detral.com', name:'Detral', client:'Business Website',
    desc:'Business website, technical audit, on page optimization, and off page link building.',
-   tags:['Technical SEO','Link Building','Guest Posting']}
+   tags:['Technical SEO','Link Building','Guest Posting']},
+  {domain:'stardesertadventure.com', url:'https://www.stardesertadventure.com/', name:'Star Desert Adventure', client:'Dubai Desert Safari Tours',
+   desc:'Dubai desert safari tour website, tour package page optimization and local search visibility.',
+   tags:['Local SEO','On Page SEO','Keyword Research']}
 ];
 
 var POSTS = [
@@ -1092,7 +1096,7 @@ function pageHome(){
   '</div></div>'+
   '<div class="stats">'+
     '<div class="stat"><b>8<span>+</span></b><span class="lbl">SEO and social media services</span></div>'+
-    '<div class="stat"><b>4</b><span class="lbl">Live projects, pass4future, Study4exam, Truckrepairspecialist, Detral</span></div>'+
+    '<div class="stat"><b>5</b><span class="lbl">Live projects, pass4future, Study4exam, Truckrepairspecialist, Detral, Star Desert Adventure</span></div>'+
     '<div class="stat"><b>100<span>%</span></b><span class="lbl">White hat work, with a report for every link</span></div>'+
     '<div class="stat"><b>Free</b><span class="lbl">Basic SEO audit on WhatsApp</span></div>'+
   '</div></div>'+
@@ -1177,14 +1181,14 @@ function pageServices(){
 }
 
 function pageProjects(){
-  setMeta('SEO Projects | Muhammad Kaleem, SEO Expert', 'See SEO projects by Muhammad Kaleem for exam prep, truck repair, and business websites, covering on-page, technical, local SEO, and link building work.', '/projects', {keywords:'SEO projects, Muhammad Kaleem SEO expert, on-page SEO, technical SEO, local SEO', schemaType:'CollectionPage', breadcrumb:[['Home','/'],['Projects','/projects']], schemaNode:itemListSchema(PROJECTS.map(function(p){return [p.name,p.url,'WebSite']}))});
+  setMeta('SEO Projects | Muhammad Kaleem, SEO Expert', 'See SEO projects by Muhammad Kaleem for exam prep, truck repair, business, and Dubai desert safari tour websites, covering on-page, technical, local SEO, and link building work.', '/projects', {keywords:'SEO projects, Muhammad Kaleem SEO expert, on-page SEO, technical SEO, local SEO', schemaType:'CollectionPage', breadcrumb:[['Home','/'],['Projects','/projects']], schemaNode:itemListSchema(PROJECTS.map(function(p){return [p.name,p.url,'WebSite']}))});
   app.innerHTML = crumb([['Home','/kaleem/'],['Projects']])+
   '<p class="kicker">Projects</p><h1 style="font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:900">SEO Projects</h1>'+
   '<p class="lead">These SEO projects show the on-page, technical, local SEO, and link building work I have done on live websites. Click any card to open the live website.</p>'+
   '<p style="margin:0 0 20px"><a class="btn linkedin" href="'+LINKEDIN_URL+'" target="_blank" rel="noopener">LinkedIn</a></p>'+
   '<div class="projects">'+PROJECTS.map(function(p){return projCard(p,'h2')}).join('')+'</div>'+
   '<section class="block"><div class="two">'+
-    '<div class="panel"><h2>Your website could be next</h2><p>I have experience across different niches, exam prep, auto repair, and business websites. Whatever your niche, the free audit will show you the ranking plan for your website.</p><a class="btn" href="/kaleem/order">Start Your Project</a></div>'+
+    '<div class="panel"><h2>Your website could be next</h2><p>I have experience across different niches, exam prep, auto repair, business websites, and Dubai desert safari tours. Whatever your niche, the free audit will show you the ranking plan for your website.</p><a class="btn" href="/kaleem/order">Start Your Project</a></div>'+
     '<div class="panel"><h2>What the work includes</h2><p>Every project includes on page optimization, technical fixes, keyword targeting, content improvement, and quality link building, based on your website’s condition, plus a clear progress report. Learn more on the <a href="/kaleem/blog">SEO blog</a>.</p><a class="btn ghost" href="/kaleem/services">View Services</a></div>'+
   '</div></section>'+ ctaBand();
 }
