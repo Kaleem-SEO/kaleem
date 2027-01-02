@@ -1,0 +1,38 @@
+name: Temp canonical fix
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dl /tmp/extract
+          gh release download temp-canonical-fix --repo "$GITHUB_REPOSITORY" --pattern 'canonical-fix.zip' --dir /tmp/dl
+          unzip -q /tmp/dl/canonical-fix.zip -d /tmp/extract
+          src=/tmp/extract
+          if [ ! -f "$src/index.html" ]; then
+            found=$(find /tmp/extract -maxdepth 4 -name index.html | head -n 1 || true)
+            if [ -n "$found" ]; then src=$(dirname "$found"); fi
+          fi
+          
+          echo "Source: $src"
+          find "$src" -type f | sort
+          test -f "$src/index.html"
+          test -f "$src/sitemap.xml"
+          rsync -a --exclude '.git/' --exclude '.github/' --exclude '__MACOSX/' --exclude '.DS_Store' --exclude 'canonical-fix.zip' "$src"/ ./
+          rm -f .github/workflows/temp-canonical-fix.yml
+          rmdir .github/workflows 2>/dev/null || true
+          rmdir .github 2>/dev/null || true
+          gh release delete temp-canonical-fix --repo "$GITHUB_REPOSITORY" --cleanup-tag -y || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Publish canonical fix"
+          git push
